@@ -121,6 +121,12 @@ struct App {
     realistic_tex: Option<(egui::TextureHandle, egui::Rect)>,
     realistic_sent: Option<u64>,
     realistic_shown: Option<u64>,
+    /// Zoomed in: the part in view, drawn at the screen's resolution, with what it was asked for and since when.
+    detail_tex: Option<(egui::TextureHandle, egui::Rect)>,
+    detail_wanted: Option<(u64, std::time::Instant)>,
+    detail_sent: Option<u64>,
+    detail_shown: Option<u64>,
+    realistic_segs: Option<(u64, Arc<Vec<realistic::Seg>>)>,
     /// Bumped whenever a new stitch plan arrives.
     plan_generation: u64,
 }
@@ -156,6 +162,11 @@ impl App {
             realistic_tex: None,
             realistic_sent: None,
             realistic_shown: None,
+            detail_tex: None,
+            detail_wanted: None,
+            detail_sent: None,
+            detail_shown: None,
+            realistic_segs: None,
             plan_generation: 0,
             bridge: if connect { Bridge::spawn(ctx) } else { Bridge::disconnected() },
             connection: ConnectionStatus::Connecting,
@@ -177,6 +188,7 @@ impl App {
                     .unwrap_or(simulator::LINE_WIDTH_DEFAULT_MM),
                 realistic,
                 lighting,
+                fibre: stored("fibre").and_then(|t| realistic::Fibre::from_name(&t)).unwrap_or_default(),
                 hoops: stored("hoops").map_or_else(simulator::all_hoops, |t| simulator::parse_hoops(&t)),
                 ..View::default()
             },
@@ -720,7 +732,7 @@ impl App {
             ui.label("Thread width").on_hover_text("How thick thread is drawn. 0.1 mm (Ink/Stitch's default) shows the stitch paths; about 0.4 mm looks like real thread");
             ui.add_enabled(!self.view.realistic, egui::DragValue::new(&mut self.view.line_width_mm).range(simulator::LINE_WIDTH_RANGE_MM).speed(0.005).fixed_decimals(2).suffix(" mm"))
                 .on_hover_text("Drag or type. 0.1 mm shows the stitch paths; about 0.4 mm looks like real thread")
-                .on_disabled_hover_text("The realistic view uses Polyneon 40's own size");
+                .on_disabled_hover_text("The realistic view uses a 40 weight thread's own size");
             let realistic = self.view.realistic;
             if ui.selectable_label(!realistic && (self.view.line_width_mm - 0.1).abs() < 1e-3, "Paths").on_hover_text("Thin lines, to see where the needle goes (0.1 mm)").clicked() {
                 self.view.line_width_mm = 0.1;
@@ -730,11 +742,11 @@ impl App {
                 self.view.line_width_mm = 0.4;
                 self.view.realistic = false;
             }
-            let t = realistic::Thread::polyneon_40();
+            let t = realistic::Thread::weight_40(self.view.fibre);
             if ui
                 .selectable_label(realistic, "Realistic")
                 .on_hover_text(format!(
-                    "Threads of Polyneon 40's real size ({:.2} mm round, lying {:.2} × {:.2} mm in a stitch), stacked into a relief and lit with a sheen that depends on each thread's direction. Not a physical simulation: no pull, no fabric pile",
+                    "40 weight thread at its real size ({:.2} mm round, lying {:.2} × {:.2} mm in a stitch), twisted from two plies, each stitch pulled over what lies under it. Zoom in to see the filaments. Not a physical simulation: no pull, no fabric pile",
                     t.round_mm, t.width_mm, t.height_mm
                 ))
                 .clicked()
@@ -742,10 +754,15 @@ impl App {
                 self.view.realistic = !realistic;
             }
             if self.view.realistic {
-                ui.label("Light from").on_hover_text("Where the light comes from: 0° is the top of the screen, 90° the right");
-                ui.add(egui::DragValue::new(&mut self.view.lighting.azimuth).range(0.0..=360.0).speed(1.0).suffix("°"));
-                ui.label("height");
-                ui.add(egui::DragValue::new(&mut self.view.lighting.elevation).range(5.0..=85.0).speed(0.5).suffix("°"))
+                for fibre in realistic::Fibre::ALL {
+                    ui.selectable_value(&mut self.view.fibre, fibre, fibre.name()).on_hover_text(match fibre {
+                        realistic::Fibre::Polyester => "Such as Madeira Polyneon 40: a bright, direct shine",
+                        realistic::Fibre::Rayon => "Viscose, such as Madeira Classic 40: a softer, silkier sheen, and a slightly thinner thread",
+                    });
+                }
+                ui.add(egui::DragValue::new(&mut self.view.lighting.azimuth).range(0.0..=360.0).speed(1.0).prefix("Light from ").suffix("°"))
+                    .on_hover_text("Where the light comes from: 0° is the top of the screen, 90° the right");
+                ui.add(egui::DragValue::new(&mut self.view.lighting.elevation).range(5.0..=85.0).speed(0.5).prefix("Height ").suffix("°"))
                     .on_hover_text("How high the light is above the fabric. Low light shows the relief more");
                 ui.label("Fabric");
                 ui.color_edit_button_srgba(&mut self.view.lighting.fabric);
@@ -1449,9 +1466,9 @@ impl App {
             self.placing.and_then(command_label)
         };
         let overlay = self.satin_overlay();
-        self.update_realistic(ui.ctx());
-        let realistic = self.realistic_tex.as_ref().map(|(t, r)| (t.id(), *r));
-        let out = simulator::canvas(ui, &mut self.view, self.flat.as_ref(), self.outlines.as_ref(), self.position, &selected, &markers, placing_label, overlay.as_ref(), realistic);
+        self.update_realistic(ui.ctx(), ui.available_rect_before_wrap());
+        let realistic: Vec<_> = self.realistic_tex.iter().chain(&self.detail_tex).map(|(t, r)| (t.id(), *r)).collect();
+        let out = simulator::canvas(ui, &mut self.view, self.flat.as_ref(), self.outlines.as_ref(), self.position, &selected, &markers, placing_label, overlay.as_ref(), &realistic);
         if self.design.objects.is_empty() {
             self.welcome(ui, out.response.rect);
         }
@@ -1508,13 +1525,19 @@ impl App {
 }
 
 impl App {
-    /// Asks for a new realistic picture when the plan, the playback position
-    /// or the light changed, and takes in finished ones.
-    fn update_realistic(&mut self, ctx: &egui::Context) {
+    /// Asks for a new realistic picture when the plan, the playback position, the thread
+    /// or the light changed, and takes in finished ones. Zoomed in beyond that picture's
+    /// resolution, also asks for a close-up of the part in view, once the view keeps still.
+    fn update_realistic(&mut self, ctx: &egui::Context, canvas: egui::Rect) {
         while let Ok(r) = self.renderer.rx.try_recv() {
             let tex = ctx.load_texture("realistic view", r.image, egui::TextureOptions::LINEAR);
-            self.realistic_tex = Some((tex, r.rect));
-            self.realistic_shown = Some(r.key);
+            if r.detail {
+                self.detail_tex = Some((tex, r.rect));
+                self.detail_shown = Some(r.key);
+            } else {
+                self.realistic_tex = Some((tex, r.rect));
+                self.realistic_shown = Some(r.key);
+            }
         }
         if !self.view.realistic {
             return;
@@ -1523,15 +1546,51 @@ impl App {
         let Some(bounds) = f.bounds else { return };
         let upto = (self.position.max(0.0) as usize).min(f.len().saturating_sub(1));
         let l = self.view.lighting;
-        let key = {
-            use std::hash::{Hash, Hasher};
+        let thread = realistic::Thread::weight_40(self.view.fibre);
+        fn hash(v: impl std::hash::Hash) -> u64 {
+            use std::hash::Hasher;
             let mut h = std::collections::hash_map::DefaultHasher::new();
-            (self.plan_generation, upto, l.azimuth.to_bits(), l.elevation.to_bits(), l.fabric.to_array()).hash(&mut h);
+            v.hash(&mut h);
             h.finish()
-        };
+        }
+        let stitches_key = hash((self.plan_generation, upto, self.view.fibre));
+        let key = hash((stitches_key, l.azimuth.to_bits(), l.elevation.to_bits(), l.fabric.to_array()));
+        if self.realistic_segs.as_ref().map(|s| s.0) != Some(stitches_key) {
+            self.realistic_segs = Some((stitches_key, Arc::new(f.thread_segments(upto))));
+        }
+        let Some((_, segs)) = &self.realistic_segs else { return };
+        let job = realistic::Job { key, stitches_key, segs: segs.clone(), bounds, detail: None, lighting: l, thread };
         if self.realistic_sent != Some(key) {
             self.realistic_sent = Some(key);
-            self.renderer.request(realistic::Job { key, segs: f.thread_segments(upto), bounds, lighting: l, thread: realistic::Thread::polyneon_40() });
+            // (a close-up of what was there before would hide the change)
+            self.detail_tex = None;
+            self.renderer.request(job.clone());
+        }
+
+        // ---- the close-up
+        let ppp = ctx.pixels_per_point();
+        let scale = self.view.zoom * ppp * inkstitch_core::geom::PIXELS_PER_MM as f32;
+        let part = egui::Rect::from_center_size(self.view.center, canvas.size() / self.view.zoom).intersect(realistic::picture_area(bounds));
+        // (not while the first picture waits to be fitted to the window)
+        if self.view.needs_fit || self.playing || scale < 1.15 * realistic::whole_scale(bounds) || !part.is_positive() {
+            self.detail_tex = None;
+            self.detail_wanted = None;
+            self.detail_sent = None;
+            return;
+        }
+        let wanted = hash((key, scale.to_bits(), [part.min.x, part.min.y, part.max.x, part.max.y].map(f32::to_bits)));
+        if self.detail_wanted.map(|w| w.0) != Some(wanted) {
+            self.detail_wanted = Some((wanted, std::time::Instant::now()));
+        }
+        let Some((_, since)) = self.detail_wanted else { return };
+        const STILL: std::time::Duration = std::time::Duration::from_millis(100);
+        if self.detail_sent != Some(wanted) {
+            if since.elapsed() >= STILL {
+                self.detail_sent = Some(wanted);
+                self.renderer.request(realistic::Job { key: wanted, detail: Some(realistic::Detail { area: part, scale }), ..job });
+            } else {
+                ctx.request_repaint_after(STILL);
+            }
         }
     }
 
@@ -1540,7 +1599,8 @@ impl App {
             return;
         }
         // in the realistic view, wait for the picture of the current plan
-        let picture_ready = !self.view.realistic || (self.realistic_sent.is_some() && self.realistic_shown == self.realistic_sent);
+        let picture_ready = !self.view.realistic
+            || (self.realistic_sent.is_some() && self.realistic_shown == self.realistic_sent && self.detail_wanted.is_none_or(|w| self.detail_shown == Some(w.0)));
         if !self.generating && self.result.is_some() && picture_ready {
             self.frames_since_ready += 1;
             if self.frames_since_ready == 8 {
@@ -1624,6 +1684,7 @@ impl eframe::App for App {
         }
         storage.set_string("line_width_mm", self.view.line_width_mm.to_string());
         storage.set_string("realistic", self.view.realistic.to_string());
+        storage.set_string("fibre", self.view.fibre.name().to_string());
         storage.set_string("light_azimuth", self.view.lighting.azimuth.to_string());
         storage.set_string("light_elevation", self.view.lighting.elevation.to_string());
         storage.set_string("export_format", self.export_format.extension().to_string());
@@ -1687,6 +1748,8 @@ fn main() -> eframe::Result {
     let mut line_width: Option<f32> = None;
     let mut realistic = false;
     let mut light: Option<(f32, f32)> = None;
+    let mut rayon = false;
+    let mut close_up: Option<[f32; 3]> = None;
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
         match a.as_str() {
@@ -1698,6 +1761,10 @@ fn main() -> eframe::Result {
             "--realistic" => realistic = true,
             // for pictures of the app: a window of exactly this size (points), default settings, no connection to Affinity
             "--size" => size = args.next().and_then(|v| v.split_once('x').and_then(|(w, h)| Some([w.parse::<f32>().ok()?, h.parse::<f32>().ok()?]))),
+            // the realistic view in rayon
+            "--rayon" => rayon = true,
+            // look at this part of the design: X,Y,WIDTH in mm, X and Y from its top left corner
+            "--close-up" => close_up = args.next().and_then(|v| v.split(',').map(|n| n.parse().ok()).collect::<Option<Vec<f32>>>()?.try_into().ok()),
             // the realistic view's light: azimuth,elevation in degrees
             "--light" => light = args.next().and_then(|v| v.split_once(',').and_then(|(a, e)| Some((a.parse::<f32>().ok()?, e.parse::<f32>().ok()?)))),
             // for checking the UI: turn these design settings on for the opened file
@@ -1738,6 +1805,10 @@ fn main() -> eframe::Result {
             app.view.lighting.azimuth = azimuth;
             app.view.lighting.elevation = elevation;
         }
+        if rayon {
+            app.view.fibre = realistic::Fibre::Rayon;
+        }
+        app.view.close_up = close_up;
         if size.is_some() && realistic {
             app.view.show_jumps = false;
             app.view.show_commands = false;

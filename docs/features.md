@@ -159,12 +159,15 @@ realistic view, and explanations of how each object is stitched.
 - **Trim long jumps** (Design settings): cut the thread before every jump longer than a length you choose (5 mm to
   start with), so you do not have to snip it by hand. Off by default, as in Ink/Stitch, where only objects with *Trim
   after* (or a trim command) are cut. A cut is written to the `.jef` as three zero-length jumps.
-- **Realistic** (below the preview, beside *Paths* / *Real thread*): the stitches as Madeira Polyneon 40 lies in a
-  stitch (2 × 135 dtex: about 0.20 mm round, flattened to about 0.32 × 0.12 mm), stacked (two layers stand twice as
-  high, so a satin over a fill shows as a step), on a towel-coloured fabric. The thread is lit as what it is, a twisted
-  bundle of fine filaments: a soft sheen in the thread's colour that changes with the direction of the stitches,
-  under a broad light like a window's. *Light from* and *height* move the light; *Fabric* sets the fabric's colour.
-  Not a physical simulation: no pull and no pile.
+- **Realistic** (below the preview, beside *Paths* / *Real thread*): the stitches as 40 weight thread at its real size
+  (2 × 135 dtex: about 0.20 mm round, flattened to about 0.32 × 0.12 mm), on a towel-coloured fabric. The thread is two
+  twisted plies of fine filaments. Each stitch comes up out of its needle hole, bends over, and is pulled tight over
+  whatever was sewn before it, so underlay lifts a satin and crossings stand out. Zoom in, and the part in view is drawn
+  again in more detail, down to the filaments.
+  *Polyester* (such as Madeira Polyneon) has a bright, direct shine; *Rayon* (viscose, such as Madeira Classic) is
+  slightly thinner, less twisted, and has a softer, broader sheen. *Light from* and *Height* move the light; *Fabric* sets
+  the fabric's colour. The twist and the sheen are set by eye, and it is not a physical simulation: the fabric doesn't
+  pucker, and pile doesn't come through.
 - **Trims, stops and colour changes** are marked on the preview; hover a mark, or a jump, to see why it is there.
 - **Export…** writes the format picked beside it (see the table in the [README](../README.md)). The hoop shown is the smallest
   one you own that fits; tick yours, and set your machine's speed for the sewing-time estimate, in **My machine…**.

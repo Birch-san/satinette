@@ -204,6 +204,9 @@ pub struct View {
     /// instead of drawn lines.
     pub realistic: bool,
     pub lighting: crate::realistic::Lighting,
+    pub fibre: crate::realistic::Fibre,
+    /// Look here next time the design is fitted to the window: x, y (from its top left corner) and width, mm.
+    pub close_up: Option<[f32; 3]>,
 }
 
 /// Ink/Stitch's default and range for the simulator's line width, in mm.
@@ -230,6 +233,8 @@ impl Default for View {
             active_handle: None,
             realistic: false,
             lighting: Default::default(),
+            fibre: Default::default(),
+            close_up: None,
         }
     }
 }
@@ -346,7 +351,7 @@ pub fn canvas(
     markers: &[(Pos2, &str)],
     placing: Option<&str>,
     overlay: Option<&Overlay>,
-    realistic: Option<(egui::TextureId, Rect)>,
+    realistic: &[(egui::TextureId, Rect)],
 ) -> CanvasOutput {
     let (rect, response) = ui.allocate_exact_size(ui.available_size(), Sense::click_and_drag());
     let mut handle_events = Vec::new();
@@ -368,6 +373,11 @@ pub fn canvas(
             view.center = b.center();
             view.needs_fit = false;
             view.fitted_to = Some(rect.size());
+            if let Some([x, y, width]) = view.close_up {
+                let mm = PIXELS_PER_MM as f32;
+                view.zoom = rect.width() / (width.max(0.1) * mm);
+                view.center = b.min + Vec2::new(x, y) * mm;
+            }
         }
     }
 
@@ -477,13 +487,11 @@ pub fn canvas(
 
     // ---- the realistic view, rendered elsewhere: drawn in place of the threads
     if view.realistic && flat.is_some() {
-        match realistic {
-            Some((tex, r)) => {
-                painter.image(tex, Rect::from_min_max(to_screen(r.min), to_screen(r.max)), Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)), Color32::WHITE);
-            }
-            None => {
-                painter.text(rect.center(), egui::Align2::CENTER_CENTER, "Rendering…", egui::FontId::proportional(14.0), Color32::GRAY);
-            }
+        if realistic.is_empty() {
+            painter.text(rect.center(), egui::Align2::CENTER_CENTER, "Rendering…", egui::FontId::proportional(14.0), Color32::GRAY);
+        }
+        for (tex, r) in realistic {
+            painter.image(*tex, Rect::from_min_max(to_screen(r.min), to_screen(r.max)), Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)), Color32::WHITE);
         }
     }
 
