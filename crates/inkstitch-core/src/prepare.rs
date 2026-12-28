@@ -1148,6 +1148,10 @@ fn prepare_attached(design: &Design) -> Prepared {
 /// that stops short of the satin's full width, so the two do not stack.
 pub const SATIN_EDGE: &str = "fill_satin_edge";
 
+/// The satin edge lies where the stroke is drawn (centred on the outline, or outside or inside
+/// it as the stroke is aligned) instead of just inside the outline.
+pub const SATIN_EDGE_ON_STROKE: &str = "fill_satin_edge_on_stroke";
+
 /// Underlay for the satin edge (ours): Ink/Stitch's centre-walk, contour and
 /// zig-zag underlay of the edge satin, kept to the part of its width every
 /// stitch covers (the inner ends vary, so only the outer part is sure).
@@ -1173,6 +1177,8 @@ pub struct SatinEdge {
     pub two_tone: bool,
     /// Inner ends alternate long and short instead of varying at random.
     pub long_and_short: bool,
+    /// How far the satin reaches outside the outline, in pixels: 0 just inside it.
+    pub outside: f64,
 }
 
 impl SatinEdge {
@@ -1198,8 +1204,19 @@ impl SatinEdge {
                 .unwrap_or_else(|| darker(fill_color)),
             None => fill_color,
         };
+        let width = width.max(satin_threshold_px).max(0.5 * PIXELS_PER_MM);
+        let outside = if obj.stroke.is_some() && obj.get_boolean_param(SATIN_EDGE_ON_STROKE, false) {
+            match obj.stroke_alignment {
+                crate::design::StrokeAlignment::Center => width / 2.0,
+                crate::design::StrokeAlignment::Outside => width,
+                crate::design::StrokeAlignment::Inside => 0.0,
+            }
+        } else {
+            0.0
+        };
         SatinEdge {
-            width: width.max(satin_threshold_px).max(0.5 * PIXELS_PER_MM),
+            width,
+            outside,
             feather: (obj.float_param("fill_satin_edge_feather_percent", 50.0) / 100.0)
                 .clamp(0.0, 0.9),
             overlap: obj.float_param("fill_satin_edge_overlap_mm", 0.2).max(0.0),
@@ -1210,9 +1227,10 @@ impl SatinEdge {
         }
     }
 
-    /// How far inside the outline the fill stops.
+    /// How far inside the outline the fill stops (negative: how far it reaches past it, under a
+    /// satin that lies outside).
     pub fn fill_inset(&self) -> f64 {
-        (self.width * (1.0 - self.feather) - self.overlap).max(0.0)
+        (self.width * (1.0 - self.feather) - self.overlap).max(0.0) - self.outside
     }
 }
 
@@ -1353,12 +1371,12 @@ fn split_edges(design: &Design) -> Option<(Design, Vec<usize>, BTreeMap<usize, V
                     .clone()
                     .unwrap_or_else(|| obj.path.clone());
                 let centre = shape
-                    .buffer(-edge.width / 2.0, 8)
+                    .buffer(edge.outside - edge.width / 2.0, 8)
                     .ok()
                     .and_then(|g| g.topology_preserve_simplify(0.02 * px).ok())
                     .filter(|g| !g.is_empty().unwrap_or(true));
                 let inset = edge.fill_inset();
-                let fill_shape = if inset > 0.0 {
+                let fill_shape = if inset != 0.0 {
                     shape.buffer(-inset, 8).ok()
                 } else {
                     Some(Clone::clone(&shape))
@@ -1371,7 +1389,7 @@ fn split_edges(design: &Design) -> Option<(Design, Vec<usize>, BTreeMap<usize, V
                         knockout_original: Some(original),
                         ..obj.clone()
                     };
-                    if inset > 0.0 {
+                    if inset != 0.0 {
                         f.path = area_paths(&fill_shape, clockwise);
                     }
                     parts.push(f);

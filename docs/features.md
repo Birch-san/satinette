@@ -64,7 +64,8 @@ realistic view, and explanations of how each object is stitched.
   underlay, travelling down the middle of the satin where the dark V's cover it; the dark V's follow, running along the
   outer edge across short gaps and cutting the thread across longer ones (*Cut the top thread across gaps over*, 2 mm).
 - **Satin edge** (any fill, *Satin edge* group), for a fill and stroke on one layer: a tidy satin outside that blends into the fill inside. The satin lies
-  just inside the outline (it never grows the shape), in the stroke's colour and width (the stroke is not sewn on its own);
+  just inside the outline (it never grows the shape), or, with *Edge where the stroke is drawn*, exactly where the stroke is
+  (centred on the outline, or outside or inside it), in the stroke's colour and width (the stroke is not sewn on its own);
   its inner ends stop at varied depths (*Feather*, 50% of the width), and the fill stops under the shortest of them
   (*Fill reaches under by*, 0.2 mm), so the two interlock instead of piling up into a ridge. *Long and short* alternates
   the inner ends (full width, then shortened by Feather) as in long-and-short stitch, instead of varying them at random. Holes get an edge too. Around an
@@ -103,7 +104,8 @@ realistic view, and explanations of how each object is stitched.
   it; that side's ends stop at varied depths (*Feather*, *Long and short*), and along the line the fill stops under the
   shortest of them (*Fill reaches under by*, past its own edge if the line is centred on it), so the satin steps down from
   the fill instead of standing on it. Elsewhere the fill keeps its edge; the satin stays where it is drawn. The line's
-  whole length gets the varied ends, so end it where the fill ends. Underlay is kept to the part every stitch covers. Not for fills with a stroke of their own.
+  whole length gets the varied ends, so end it where the fill ends. A closed line all the way round a fill works too. The line has to be
+  above its fill; if the fill it runs along is above it instead, *How this is stitched* says so and it is sewn as usual. Underlay is kept to the part every stitch covers. Not for fills with a stroke of their own.
 - **Stroke alignment**: a stroke Affinity aligns inside or outside a closed outline is sewn there, as drawn (SVG has no
   such setting, so SVG files are unchanged). Satins drawn as two rails are left as they are.
 - **Tartan** (fill method *Tartan*): a woven check, from Ink/Stitch. The inspector has an editor with a preview of the

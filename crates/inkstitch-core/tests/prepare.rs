@@ -476,6 +476,58 @@ fn satin_edge_blends_into_the_fill() {
     );
 }
 
+/// "Edge where the stroke is drawn": the satin edge lies on the stroke, however it is aligned,
+/// with its inner ends still feathered towards the fill, and the fill still ends under them.
+#[test]
+fn satin_edge_where_the_stroke_is_drawn() {
+    use inkstitch_core::design::StrokeAlignment;
+    let px = inkstitch_core::PIXELS_PER_MM;
+    // (alignment, setting on, satin from the outline outwards in mm, fill past the outline in mm)
+    for (alignment, on, outer, fill_to) in [
+        (StrokeAlignment::Center, true, 1.0, 0.2),
+        (StrokeAlignment::Outside, true, 2.0, 1.2),
+        (StrokeAlignment::Inside, true, 0.0, -0.8),
+        (StrokeAlignment::Center, false, 0.0, -0.8),
+    ] {
+        let svg = format!(
+            r##"<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkstitch="http://inkstitch.org/namespace" width="100mm" height="100mm" viewBox="0 0 377.95 377.95">
+<circle cx="150" cy="150" r="50" style="fill:#7aaed5;stroke:#005595;stroke-width:7.559" inkstitch:fill_satin_edge="True" inkstitch:fill_satin_edge_on_stroke="{}"/>
+</svg>"##,
+            if on { "True" } else { "False" }
+        );
+        let mut d = svg_input::load_svg(&svg, "t").unwrap();
+        d.objects[0].stroke_alignment = alignment;
+        let (plan, issues, _) = inkstitch_core::prepare::generate(&d);
+        assert!(issues.is_empty(), "{issues:?}");
+        assert_eq!(plan.color_blocks.len(), 2, "{alignment:?} {on}");
+        let far = |b: usize| plan.color_blocks[b].stitches.iter().filter(|s| !s.jump).map(|s| ((s.x - 150.0).hypot(s.y - 150.0) - 50.0) / px).collect::<Vec<_>>();
+        let max = |v: &[f64]| v.iter().copied().fold(f64::MIN, f64::max);
+        let (fill, satin) = (far(0), far(1));
+        assert!((max(&satin) - outer).abs() < 0.08, "{alignment:?} {on}: the satin reaches {:.2} mm out", max(&satin));
+        assert!((max(&fill) - fill_to).abs() < 0.08, "{alignment:?} {on}: the fill reaches {:.2} mm out", max(&fill));
+        // nearly all the varied ends are on the inner side: the outer rail is smooth
+        let short = satin.iter().filter(|&&r| r < outer - 0.15 && r > outer - 0.85).count();
+        assert!(short * 20 < satin.len(), "{alignment:?} {on}: {short} of {} ends stop short outside", satin.len());
+        let inner = satin.iter().filter(|&&r| r < outer - 1.15 && r > outer - 1.85).count();
+        assert!(inner * 5 > satin.len(), "{alignment:?} {on}: the inner ends do not vary");
+    }
+}
+
+/// With the fill above the line that traces it (the two layers the wrong way round), the line
+/// says so instead of joining some other fill it brushes past.
+#[test]
+fn joining_line_below_its_own_fill_says_so() {
+    let svg = r##"<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkstitch="http://inkstitch.org/namespace" width="100mm" height="100mm" viewBox="0 0 377.95 377.95">
+<rect x="100" y="40" width="100" height="62" style="fill:#8a8b8e;stroke:none"/>
+<path d="M 100,150 A 50,50 0 0 1 200,150 A 50,50 0 0 1 100,150 Z" style="fill:none;stroke:#7aaed5;stroke-width:7.56" inkstitch:satin_column="True" inkstitch:satin_join_fill="True"/>
+<path d="M 100,150 A 50,50 0 0 1 200,150 A 50,50 0 0 1 100,150 Z" style="fill:#7aaed5;stroke:none"/>
+</svg>"##;
+    let d = svg_input::load_svg(svg, "t").unwrap();
+    let (_, _, prepared) = inkstitch_core::prepare::generate(&d);
+    let notes = &prepared.notes[&1];
+    assert!(notes.iter().any(|n| n.contains("is above it")) && !notes.iter().any(|n| n.contains("Joins the fill")), "{notes:?}");
+}
+
 /// A stroke aligned inside the outline (Affinity's setting) is sewn inside it.
 #[test]
 fn stroke_aligned_inside_is_sewn_inside() {
@@ -1031,6 +1083,53 @@ fn satin_line_joins_the_fill_below() {
         assert!((right - 200.0).abs() < 0.3, "{path}: right edge at {right:.2}");
         let top_edge = fill.iter().filter(|s| s.x > 120.0 && s.x < 180.0).map(|s| s.y).fold(f64::MAX, f64::min);
         assert!((top_edge - 100.0).abs() < 0.3, "{path}: top edge at {top_edge:.2}");
+    }
+}
+
+/// A closed line all the way round a fill joins it too: ragged towards the fill, smooth outside,
+/// whichever way the line turns and wherever it starts, and the fill reaches only just under the
+/// shortest inner ends all round.
+#[test]
+fn closed_satin_line_joins_the_fill_below() {
+    use inkstitch_core::plan::Tags;
+    let px = inkstitch_core::PIXELS_PER_MM;
+    let circle = |cw: bool| format!("M 100,150 A 50,50 0 0 {0} 200,150 A 50,50 0 0 {0} 100,150 Z", cw as u8);
+    for (cw, fill_cw) in [(true, true), (false, false), (true, false), (false, true)] {
+        let svg = format!(
+            r##"<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkstitch="http://inkstitch.org/namespace" width="100mm" height="100mm" viewBox="0 0 377.95 377.95">
+<path d="{}" style="fill:#7aaed5;stroke:none"/>
+<path d="{}" style="fill:none;stroke:#7aaed5;stroke-width:7.56" inkstitch:satin_column="True" inkstitch:satin_join_fill="True"/>
+</svg>"##,
+            circle(fill_cw),
+            circle(cw)
+        );
+        let mut d = svg_input::load_svg(&svg, "t").unwrap();
+        d.metadata.knockout = true;
+        let (plan, issues, prepared) = inkstitch_core::prepare::generate(&d);
+        assert!(issues.is_empty(), "{issues:?}");
+        assert!(prepared.notes.get(&1).is_some_and(|n| n.iter().any(|t| t.contains("Joins the fill"))), "{:?}", prepared.notes);
+        // how far each stitch lies outside the circle, in mm
+        let out = |src: u32, tag: Option<Tags>| {
+            plan.color_blocks
+                .iter()
+                .flat_map(|b| b.stitches.iter())
+                .filter(|s| s.source == src && !s.jump && tag.is_none_or(|t| s.tags.has(t)))
+                .map(|s| ((s.x - 150.0).hypot(s.y - 150.0) - 50.0) / px)
+                .collect::<Vec<_>>()
+        };
+        let top = out(1, Some(Tags::SATIN_COLUMN));
+        let share = |f: &dyn Fn(f64) -> bool| top.iter().filter(|&&r| f(r)).count() as f64 / top.len() as f64;
+        // 2 mm satin, feather 50 %: outer ends at 1 mm, inner ends anywhere from the line to 1 mm in
+        assert!(share(&|r| (r - 1.0).abs() < 0.1) > 0.4, "{cw} {fill_cw}: {:.2} of the ends are on the outer edge", share(&|r| (r - 1.0).abs() < 0.1));
+        assert!(share(&|r| r > 0.15 && r < 0.85) < 0.05, "{cw} {fill_cw}: {:.2} of the ends stop short of the outer edge", share(&|r| r > 0.15 && r < 0.85));
+        assert!(share(&|r| r < -0.15 && r > -0.85) > 0.2, "{cw} {fill_cw}: the inner ends do not vary");
+        // the fill reaches 0.2 mm past the line all round
+        let fill = plan.color_blocks.iter().flat_map(|b| b.stitches.iter()).filter(|s| s.source == 0 && !s.jump).collect::<Vec<_>>();
+        for q in 0..12 {
+            let (sin, cos) = (q as f64 * std::f64::consts::TAU / 12.0).sin_cos();
+            let far = fill.iter().map(|s| ((s.x - 150.0) * cos + (s.y - 150.0) * sin - 50.0) / px).fold(f64::MIN, f64::max);
+            assert!((far - 0.2).abs() < 0.12, "{cw} {fill_cw}: the fill reaches {far:.2} mm past the line at {}°", q * 30);
+        }
     }
 }
 

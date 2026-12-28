@@ -114,11 +114,40 @@ fn runs_along(samples: &[Point], fill: &Geometry, tol: f64) -> Vec<Vec<Point>> {
     if !cur.is_empty() {
         runs.push(cur);
     }
+    // a stretch across the point where a loop starts is one stretch
+    if is_loop(samples) && runs.len() > 1 && near2[0] && near2[near2.len() - 1] {
+        let first = runs.remove(0);
+        if let Some(last) = runs.last_mut() {
+            last.extend_from_slice(&first[1..]);
+        }
+    }
     runs.retain(|r| r.len() >= 2 && length(r) >= LEAST_RUN_MM * PIXELS_PER_MM);
     runs
 }
 
+/// Whether a line ends where it starts.
+fn is_loop(line: &[Point]) -> bool {
+    line.len() > 3 && line[0].distance(line[line.len() - 1]) < 1e-6
+}
+
+/// The strip beside a line, `distance` wide (positive: on its left, GEOS's way).
 fn one_side(line: &[Point], distance: f64) -> Option<Geometry> {
+    if !is_loop(line) {
+        return strip(line, distance);
+    }
+    // GEOS makes a disc, not a band, of either side of a closed line. So: three open pieces,
+    // each half of the loop, which overlap and so also cover the corners between them.
+    let ring = resample(line, length(line) / 24.0);
+    let n = ring.len() - 1;
+    (0..3)
+        .filter_map(|k| {
+            let piece: Vec<Point> = (0..=n / 2).map(|i| ring[(k * n / 3 + i) % n]).collect();
+            strip(&piece, distance)
+        })
+        .reduce(|a, b| a.union(&b).unwrap_or(a))
+}
+
+fn strip(line: &[Point], distance: f64) -> Option<Geometry> {
     let params = geos::BufferParams::builder()
         .single_sided(true)
         .end_cap_style(geos::CapStyle::Flat)
@@ -132,6 +161,21 @@ fn one_side(line: &[Point], distance: f64) -> Option<Geometry> {
 
 fn area_within(a: &Option<Geometry>, fill: &Geometry) -> f64 {
     a.as_ref().and_then(|a| a.intersection(fill).ok()).and_then(|g| g.area().ok()).unwrap_or(0.0)
+}
+
+/// The fill above a satin line whose edge the line follows for longer than `than` (pixels), if
+/// any: the fill it was meant for, with the two layers the wrong way round.
+fn traced_above(design: &Design, i: usize, line: &[Point], width: f64, shapes: &[Option<Geometry>], than: f64) -> Option<usize> {
+    let samples = resample(line, SAMPLE_MM * PIXELS_PER_MM);
+    let tol = (width / 4.0).max(0.25 * PIXELS_PER_MM);
+    let z = stacking(&design.objects[i], i);
+    let least = than.max(0.5 * length(line));
+    (0..design.objects.len())
+        .filter(|&j| j != i && stacking(&design.objects[j], j) > z)
+        .filter_map(|j| Some((j, runs_along(&samples, shapes[j].as_ref()?, tol).iter().map(|r| length(r)).sum::<f64>())))
+        .filter(|(_, len)| *len > least)
+        .max_by(|a, b| a.1.total_cmp(&b.1))
+        .map(|(j, _)| j)
 }
 
 /// The fills a satin line joins, if any.
@@ -266,7 +310,15 @@ pub(crate) fn join_fills(design: &Design) -> Option<(Design, BTreeMap<usize, Vec
         let Some(line) = flatten(&obj.path).into_iter().next().filter(|l| l.len() >= 2) else {
             continue;
         };
-        let Some(join) = find_join(design, i, &line, width, &shapes) else {
+        let found = find_join(design, i, &line, width, &shapes);
+        if let Some(j) = traced_above(design, i, &line, width, &shapes, found.as_ref().map_or(0.0, |f| f.length)) {
+            notes.entry(i).or_default().push(format!(
+                "\"Join the fill below\" is on, but the fill this line runs along, {}, is above it. Move the line above that fill to join them; until then it is sewn as usual.",
+                name(&design.objects[j], j)
+            ));
+            continue;
+        }
+        let Some(join) = found else {
             notes.entry(i).or_default().push(
                 "\"Join the fill below\" is on, but this line does not run along the edge of any fill below it, so it is sewn as usual.".into(),
             );

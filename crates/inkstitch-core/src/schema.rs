@@ -477,6 +477,15 @@ fn add_satin_edge(fill: &mut Vec<ParamDef>) {
             "False",
             20.0,
         ),
+        def(
+            crate::prepare::SATIN_EDGE_ON_STROKE,
+            "Edge where the stroke is drawn",
+            "Put the satin exactly where the stroke is drawn: centred on the outline, or outside or inside it as the stroke is aligned. Off: just inside the outline, so the shape never grows. Needs a stroke",
+            None,
+            ParamKind::Boolean,
+            "False",
+            20.05,
+        ),
         def("fill_satin_edge_width_mm", "Edge width", "Empty: the stroke's width (1.5 mm without a stroke)", Some("mm"), ParamKind::Float, "", 20.1),
         def(
             "fill_satin_edge_feather_percent",

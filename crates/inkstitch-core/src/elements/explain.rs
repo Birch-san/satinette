@@ -249,16 +249,24 @@ fn fill_report(obj: &SourceObject, el: &Element, images: &[crate::design::Raster
         let e = crate::prepare::SatinEdge::of(obj, el.metadata.satin_threshold_px());
         let px = crate::PIXELS_PER_MM;
         notes.push(format!(
-            "Satin edge: a {:.1} mm satin just inside the outline, in {}, sewn after the fill. Its outer side is smooth; its inner ends \
-             {} {:.2} {} {:.1} mm in, and the fill stops {:.2} mm in, under the shortest of them, so satin and fill \
+            "Satin edge: a {:.1} mm satin {}, in {}, sewn after the fill. Its outer side is smooth; its inner ends \
+             {} {:.2} {} {:.1} mm in from there, and the fill stops {}, under the shortest of them, so satin and fill \
              interlock instead of piling up.{}{}{}",
             e.width / px,
+            if e.outside <= 0.0 {
+                "just inside the outline".to_string()
+            } else {
+                format!("where the stroke is drawn, reaching {:.2} mm outside the outline", e.outside / px)
+            },
             if e.two_tone { "the fill's two threads".to_string() } else { e.color.hex() },
             if e.long_and_short { "alternate long and short (long and short stitch), between" } else { "stop anywhere from" },
             e.width * (1.0 - e.feather) / px,
             if e.long_and_short { "and" } else { "to" },
             e.width / px,
-            e.fill_inset() / px,
+            {
+                let inset = e.fill_inset() / px;
+                format!("{:.2} mm {} the outline", inset.abs(), if inset < 0.0 { "past" } else { "inside" })
+            },
             if obj.stroke.is_some() { " The stroke gives it its colour and width and is not sewn on its own." } else { "" },
             match obj.params.get("fill_satin_edge_pull_compensation_mm").map(|v| v.trim()).filter(|v| !v.is_empty()) {
                 Some(v) if v.split_whitespace().count() > 1 => format!(" Pull compensation {} mm (outer, inner).", v.split_whitespace().collect::<Vec<_>>().join(", ")),
