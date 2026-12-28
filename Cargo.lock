@@ -21,7 +21,7 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
 name = "affinity-bridge"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64",
  "image",
@@ -631,7 +631,7 @@ dependencies = [
 
 [[package]]
 name = "emb-formats"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "inkstitch-core",
@@ -1245,7 +1245,7 @@ dependencies = [
 
 [[package]]
 name = "inkstitch-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "emb-formats",
  "geos",
@@ -2395,7 +2395,7 @@ dependencies = [
 
 [[package]]
 name = "satinette"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "affinity-bridge",
  "eframe",
@@ -2603,7 +2603,7 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 
 [[package]]
 name = "stitchctl"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "emb-formats",
  "inkstitch-core",
@@ -2613,7 +2613,7 @@ dependencies = [
 
 [[package]]
 name = "svg-input"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64",
  "emb-formats",
@@ -2710,7 +2710,7 @@ dependencies = [
 
 [[package]]
 name = "thread-palettes"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "inkstitch-core",
 ]

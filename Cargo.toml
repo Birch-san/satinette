@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/inkstitch-core", "crates/emb-formats", "crates/svg-input", "crates/stitchctl", "crates/affinity-bridge", "crates/app", "crates/thread-palettes"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.95"
 license = "GPL-3.0-or-later"
