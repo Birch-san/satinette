@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkstitch="http://inkstitch.org/namespace" width="80mm" height="34mm" viewBox="0 0 80 34">
+<metadata><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<g transform="translate(0,0)"><path id="blade0" d="M 34,27 C 33,12 22,5 5,5 C 6,20 17,29 34,27 Z" style="fill:#7fb069"/>
+<path id="edge0" d="M 5,5 C 6,20 17,29 34,27" style="fill:none;stroke:#2f6b3c;stroke-width:2.6" inkstitch:satin_column="True"/></g>
+<g transform="translate(40,0)"><path id="blade1" d="M 34,27 C 33,12 22,5 5,5 C 6,20 17,29 34,27 Z" style="fill:#7fb069"/>
+<path id="edge1" d="M 5,5 C 6,20 17,29 34,27" style="fill:none;stroke:#2f6b3c;stroke-width:2.6" inkstitch:satin_column="True" inkstitch:satin_join_fill="True"/></g>
+</svg>

@@ -96,6 +96,8 @@ struct App {
     view: View,
     /// Playback position in stitches.
     position: f32,
+    /// Where playback stands when a design opens (the end; for pictures of the app, `--sewn`).
+    opens_at: f32,
     playing: bool,
     /// Stitches per second.
     speed: f32,
@@ -193,6 +195,7 @@ impl App {
                 ..View::default()
             },
             position: f32::MAX,
+            opens_at: f32::MAX,
             playing: false,
             speed: 400.0,
             placing: None,
@@ -251,7 +254,7 @@ impl App {
                 self.live = false;
                 let _ = self.bridge.tx.send(BridgeCommand::SetLive(false));
                 self.selection.clear();
-                self.position = f32::MAX;
+                self.position = self.opens_at;
                 self.set_design(design, true);
             }
             Err(e) => self.message = Some((format!("Could not open {}: {e}", path.display()), true)),
@@ -512,7 +515,7 @@ impl App {
                     self.hidden_count = snapshot.hidden.len();
                     self.selection = snapshot.selection.clone();
                     if first {
-                        self.position = f32::MAX;
+                        self.position = self.opens_at;
                     }
                     // Our optimistic local copy is usually already identical.
                     if *self.design != snapshot.design {
@@ -537,7 +540,7 @@ impl App {
             let was_at_end = self.flat.as_ref().map(|f| self.position >= f.len() as f32 - 1.0).unwrap_or(true);
             let flat = FlatPlan::new(&result.plan);
             if was_at_end {
-                self.position = f32::MAX;
+                self.position = self.opens_at;
             }
             self.flat = Some(flat);
             self.result = Some(result);
@@ -1749,6 +1752,7 @@ fn main() -> eframe::Result {
     let mut realistic = false;
     let mut light: Option<(f32, f32)> = None;
     let mut rayon = false;
+    let mut sewn: Option<f32> = None;
     let mut close_up: Option<[f32; 3]> = None;
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
@@ -1761,6 +1765,8 @@ fn main() -> eframe::Result {
             "--realistic" => realistic = true,
             // for pictures of the app: a window of exactly this size (points), default settings, no connection to Affinity
             "--size" => size = args.next().and_then(|v| v.split_once('x').and_then(|(w, h)| Some([w.parse::<f32>().ok()?, h.parse::<f32>().ok()?]))),
+            // as it is after this many stitches
+            "--sewn" => sewn = args.next().and_then(|v| v.parse().ok()),
             // the realistic view in rayon
             "--rayon" => rayon = true,
             // look at this part of the design: X,Y,WIDTH in mm, X and Y from its top left corner
@@ -1809,6 +1815,9 @@ fn main() -> eframe::Result {
             app.view.fibre = realistic::Fibre::Rayon;
         }
         app.view.close_up = close_up;
+        if let Some(n) = sewn {
+            (app.position, app.opens_at) = (n, n);
+        }
         if size.is_some() && realistic {
             app.view.show_jumps = false;
             app.view.show_commands = false;

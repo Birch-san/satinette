@@ -150,8 +150,50 @@ def sampler():
     write("sampler.svg", 186, 44, body)
 
 
+# ---- knock-out: a ladybird three times. The first body is told not to leave holes; the last is sewn whole before the others get their spots,
+# so that stopping there shows both bodies bare and one finished (open it with "Knock out covered areas" ticked)
+def ladybird():
+    def ellipse(cx, cy, rx, ry):
+        return f"M {cx - rx},{cy} a {rx},{ry} 0 1 0 {2 * rx},0 a {rx},{ry} 0 1 0 {-2 * rx},0 Z"
+
+    def shell(i):
+        extra = {"knockout": "False"} if i == 0 else {}
+        return f'<path id="shell{i}" d="{ellipse(15 + 30 * i, 18, 11.5, 12)}" style="fill:#cf3a34" ' + params(**extra) + '/>\n'
+
+    def spots(i):
+        x, out = 15 + 30 * i, ""
+        for j, (dx, y, r) in enumerate([(-5.6, 14.6, 2.3), (5.6, 14.6, 2.3), (-5.2, 22.4, 2.0), (5.2, 22.4, 2.0)]):
+            out += f'<path id="spot{i}{j}" d="{ellipse(x + dx, y, r, r)}" style="fill:#2a2626" ' + params(trim_after="True") + '/>\n'
+        out += (f'<path id="seam{i}" d="M {x},7.6 L {x},29.6" style="fill:none;stroke:#2a2626;stroke-width:1.2" ' + params(satin_column="True", trim_after="True") + '/>\n')
+        out += f'<path id="head{i}" d="M {x - 7.4},9.2 C {x - 6.6},1.6 {x + 6.6},1.6 {x + 7.4},9.2 C {x + 3},6.8 {x - 3},6.8 {x - 7.4},9.2 Z" style="fill:#2a2626" ' + params(trim_after="True") + '/>\n'
+        return out
+
+    write("ladybird.svg", 90, 34, shell(0) + shell(1) + shell(2) + spots(2) + spots(0) + spots(1))
+
+
+# ---- the two ways to blend a satin into a fill: each twice, without and with
+def leaves():
+    leaf = "M 34,27 C 33,12 22,5 5,5 C 6,20 17,29 34,27 Z"
+    body = ""
+    for i in range(2):
+        # one object, with a fill and a stroke
+        extra = {"fill_satin_edge": "True"} if i else {"satin_column": "True"}
+        # (a satin edge lies inside the outline, a plain stroke across it)
+        body += (f'<path id="leaf{i}" transform="translate({40 * i},0)" d="{leaf}" style="fill:#7fb069;stroke:#2f6b3c;stroke-width:2.6" ' + params(**extra) + '/>\n')
+    write("leaf-one-object.svg", 80, 34, body)
+    body = ""
+    for i in range(2):
+        # a fill, and a line of its own that follows one side of it
+        body += f'<g transform="translate({40 * i},0)"><path id="blade{i}" d="{leaf}" style="fill:#7fb069"/>\n'
+        body += ('<path id="edge%d" d="M 5,5 C 6,20 17,29 34,27" style="fill:none;stroke:#2f6b3c;stroke-width:2.6" ' % i
+                 + params(satin_column="True", **({"satin_join_fill": "True"} if i else {})) + '/></g>\n')
+    write("leaf-two-objects.svg", 80, 34, body)
+
+
 if __name__ == "__main__":
     whale()
     bear()
     moon()
     sampler()
+    ladybird()
+    leaves()

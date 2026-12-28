@@ -25,7 +25,8 @@ I make it for my own projects, and it is shaped by the things I do most. I'm sha
 
 - Most stitch types are [checked against Ink/Stitch's own output](docs/STATUS.md). Few designs have been sewn from it so far, and
   only in Janome's format (`JEF`). Test on scrap fabric first.
-- The Windows version hasn't been tried alongside Affinity. Linux may work for SVG files; Affinity has no official Linux version.
+- I use it on a Mac with Apple silicon. The Windows and Intel Mac versions are built automatically, and nobody has tried them yet.
+  Linux may work for SVG files; Affinity has no official Linux version.
 - It is open source, but not open contribution: I don't expect to spend time on issues or pull requests. You're free to fork it.
 
 ## Running it
@@ -69,10 +70,23 @@ read several formats; the manual will say.
 Satinette has Ink/Stitch's running, bean, zig-zag, ripple and satin stitches, most of its fills, and its lettering. These parts are
 its own:
 
-**Knock-out.** Fills leave out what will be covered, so layers don't pile up (eyes on a face, say). The drawing isn't changed.
+**Knock-out.** Fills leave out what will be covered, so layers don't pile up. The drawing isn't changed. Left, a body sewn whole;
+middle, the same body with knock-out; right, with its spots sewn on:
 
-**Satin edges.** A fill can have a satin border that feathers into it, instead of standing on it as a ridge. *Join the fill below*
-does the same for an outline drawn as its own line.
+![Three stitched ladybird bodies: one solid, one with holes where the spots and wing line go, one finished](docs/images/knock-out.jpg)
+
+**Satin that blends into a fill.** A satin border usually sits on top of its fill as a ridge. Here its inner stitches can vary in
+length, with the fill stopping beneath them, so the two mesh. Which setting to use depends on how the shape is drawn:
+
+*Satin edge* is for **one layer**: a shape that has both a fill and a stroke. The border goes all the way round, just inside the
+outline. Left, without; right, with:
+
+![Two stitched leaves with a dark border: one with a clean line between border and fill, one where the border's stitches reach into the fill](docs/images/satin-edge.jpg)
+
+*Join the fill below* is for **two layers**: a filled shape, and a separate line above it that follows its edge. The line can run along
+just part of the edge, as it does here. Left, without; right, with:
+
+![Two stitched leaves with a dark line along the lower edge only: one plain, one whose stitches reach into the fill](docs/images/join-the-fill-below.jpg)
 
 **Satin from a filled shape.** The two sides are found for you. Click to add rungs, which set the direction of the stitches, and drag
 them to adjust. They are stored with the object, not drawn in the document.

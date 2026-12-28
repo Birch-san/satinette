@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkstitch="http://inkstitch.org/namespace" width="90mm" height="34mm" viewBox="0 0 90 34">
+<metadata><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<path id="shell0" d="M 3.5,18 a 11.5,12 0 1 0 23.0,0 a 11.5,12 0 1 0 -23.0,0 Z" style="fill:#cf3a34" inkstitch:knockout="False"/>
+<path id="shell1" d="M 33.5,18 a 11.5,12 0 1 0 23.0,0 a 11.5,12 0 1 0 -23.0,0 Z" style="fill:#cf3a34" />
+<path id="shell2" d="M 63.5,18 a 11.5,12 0 1 0 23.0,0 a 11.5,12 0 1 0 -23.0,0 Z" style="fill:#cf3a34" />
+<path id="spot20" d="M 67.10000000000001,14.6 a 2.3,2.3 0 1 0 4.6,0 a 2.3,2.3 0 1 0 -4.6,0 Z" style="fill:#2a2626" inkstitch:trim_after="True"/>
+<path id="spot21" d="M 78.3,14.6 a 2.3,2.3 0 1 0 4.6,0 a 2.3,2.3 0 1 0 -4.6,0 Z" style="fill:#2a2626" inkstitch:trim_after="True"/>
+<path id="spot22" d="M 67.8,22.4 a 2.0,2.0 0 1 0 4.0,0 a 2.0,2.0 0 1 0 -4.0,0 Z" style="fill:#2a2626" inkstitch:trim_after="True"/>
+<path id="spot23" d="M 78.2,22.4 a 2.0,2.0 0 1 0 4.0,0 a 2.0,2.0 0 1 0 -4.0,0 Z" style="fill:#2a2626" inkstitch:trim_after="True"/>
+<path id="seam2" d="M 75,7.6 L 75,29.6" style="fill:none;stroke:#2a2626;stroke-width:1.2" inkstitch:satin_column="True" inkstitch:trim_after="True"/>
+<path id="head2" d="M 67.6,9.2 C 68.4,1.6 81.6,1.6 82.4,9.2 C 78,6.8 72,6.8 67.6,9.2 Z" style="fill:#2a2626" inkstitch:trim_after="True"/>
+<path id="spot00" d="M 7.1000000000000005,14.6 a 2.3,2.3 0 1 0 4.6,0 a 2.3,2.3 0 1 0 -4.6,0 Z" style="fill:#2a2626" inkstitch:trim_after="True"/>
+<path id="spot01" d="M 18.3,14.6 a 2.3,2.3 0 1 0 4.6,0 a 2.3,2.3 0 1 0 -4.6,0 Z" style="fill:#2a2626" inkstitch:trim_after="True"/>
+<path id="spot02" d="M 7.800000000000001,22.4 a 2.0,2.0 0 1 0 4.0,0 a 2.0,2.0 0 1 0 -4.0,0 Z" style="fill:#2a2626" inkstitch:trim_after="True"/>
+<path id="spot03" d="M 18.2,22.4 a 2.0,2.0 0 1 0 4.0,0 a 2.0,2.0 0 1 0 -4.0,0 Z" style="fill:#2a2626" inkstitch:trim_after="True"/>
+<path id="seam0" d="M 15,7.6 L 15,29.6" style="fill:none;stroke:#2a2626;stroke-width:1.2" inkstitch:satin_column="True" inkstitch:trim_after="True"/>
+<path id="head0" d="M 7.6,9.2 C 8.4,1.6 21.6,1.6 22.4,9.2 C 18,6.8 12,6.8 7.6,9.2 Z" style="fill:#2a2626" inkstitch:trim_after="True"/>
+<path id="spot10" d="M 37.1,14.6 a 2.3,2.3 0 1 0 4.6,0 a 2.3,2.3 0 1 0 -4.6,0 Z" style="fill:#2a2626" inkstitch:trim_after="True"/>
+<path id="spot11" d="M 48.300000000000004,14.6 a 2.3,2.3 0 1 0 4.6,0 a 2.3,2.3 0 1 0 -4.6,0 Z" style="fill:#2a2626" inkstitch:trim_after="True"/>
+<path id="spot12" d="M 37.8,22.4 a 2.0,2.0 0 1 0 4.0,0 a 2.0,2.0 0 1 0 -4.0,0 Z" style="fill:#2a2626" inkstitch:trim_after="True"/>
+<path id="spot13" d="M 48.2,22.4 a 2.0,2.0 0 1 0 4.0,0 a 2.0,2.0 0 1 0 -4.0,0 Z" style="fill:#2a2626" inkstitch:trim_after="True"/>
+<path id="seam1" d="M 45,7.6 L 45,29.6" style="fill:none;stroke:#2a2626;stroke-width:1.2" inkstitch:satin_column="True" inkstitch:trim_after="True"/>
+<path id="head1" d="M 37.6,9.2 C 38.4,1.6 51.6,1.6 52.4,9.2 C 48,6.8 42,6.8 37.6,9.2 Z" style="fill:#2a2626" inkstitch:trim_after="True"/>
+</svg>
