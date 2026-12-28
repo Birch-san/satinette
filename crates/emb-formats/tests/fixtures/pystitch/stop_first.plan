@@ -1,0 +1,7 @@
+# Commands before anything is sewn.
+block 336699
+t 1.0 1.0
+p 1.0 1.0
+j 2.0 2.0
+s 2.0 2.0
+s 9.0 2.0

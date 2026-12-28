@@ -1,0 +1,6 @@
+# thread-palette: (absent)
+"$","0","#000000","Black","Robison-Anton Polyester","5596","None","None"
+"$","1","#ff0000","Very Red","Robison-Anton Polyester","5719","None","None"
+"$","2","#000000","Black","Robison-Anton Polyester","5596","None","None"
+"$","3","#ff0000","Very Red","Robison-Anton Polyester","5719","None","None"
+"$","4","#000000","Black","Robison-Anton Polyester","5596","None","None"

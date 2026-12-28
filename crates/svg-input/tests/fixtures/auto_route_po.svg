@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkstitch="http://inkstitch.org/namespace" width="400" height="300" viewBox="0 0 400 300">
+<metadata><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<path id="stem" d="M 40,40 L 40,200 M 52,40 L 52,200 M 35,60 L 57,60 M 35,180 L 57,180" style="fill:none;stroke:#000000;stroke-width:1" inkstitch:satin_column="True" inkstitch:center_walk_underlay="True" inkstitch:center_walk_underlay_repeats="3"/>
+<path id="bowl" d="M 52,40 C 110,40 110,120 52,120 M 52,52 C 95,52 95,108 52,108 M 60,35 L 60,57 M 90,80 L 105,80 M 60,103 L 60,125" style="fill:none;stroke:#000000;stroke-width:1" inkstitch:satin_column="True" inkstitch:zigzag_spacing_mm="0.5"/>
+<path id="o" d="M 200,60 C 250,60 270,110 270,140 C 270,180 240,210 200,210 C 160,210 130,180 130,140 C 130,100 160,60 200,60 Z M 200,72 C 240,72 258,110 258,140 C 258,175 232,198 200,198 C 168,198 142,175 142,140 C 142,105 168,72 200,72 Z M 200,55 L 200,77" style="fill:none;stroke:#000000;stroke-width:1" inkstitch:satin_column="True" inkstitch:contour_underlay="True"/>
+<path id="tail" d="M 300,200 C 320,150 340,150 360,120" style="fill:none;stroke:#000000;stroke-width:9" inkstitch:satin_column="True"/>
+<path id="run" d="M 270,140 L 300,200" style="fill:none;stroke:#000000;stroke-width:1;stroke-dasharray:2,1" inkstitch:running_stitch_length_mm="1.5"/>
+</svg>

@@ -1,0 +1,11 @@
+[package]
+name = "emb-formats"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+inkstitch-core.workspace = true
+thiserror.workspace = true
+# Only for the JEF header timestamp ("now" in local time, as pystitch does).
+chrono = { version = "0.4", default-features = false, features = ["clock"] }

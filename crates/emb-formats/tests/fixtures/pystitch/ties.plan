@@ -1,0 +1,16 @@
+# The encoder's own tie-on / tie-off (Ink/Stitch leaves them off).
+set tie_on True
+set tie_off True
+block 336699
+j 0.0 0.0
+s 0.0 0.0
+s 30.0 0.0
+s 60.0 20.0
+t 60.0 20.0
+j 100.0 100.0
+s 100.0 100.0
+s 700.0 100.0
+c 700.0 100.0
+block 000000
+j 0.0 50.0
+s 0.0 50.0

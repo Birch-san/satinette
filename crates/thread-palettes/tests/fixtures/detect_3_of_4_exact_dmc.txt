@@ -1,0 +1,5 @@
+# thread-palette: (absent)
+"$","0","#8060bf","None","None","None","None","None"
+"$","1","#4d79ff","None","None","None","None","None"
+"$","2","#cdb69e","None","None","None","None","None"
+"$","3","#010203","None","None","None","None","None"

@@ -1,0 +1,2809 @@
+{
+ "common": [
+  {
+   "name": "min_stitch_length_mm",
+   "label": "Minimum stitch length",
+   "tooltip": "Overwrite global minimum stitch length setting. Shorter stitches than that will be removed.",
+   "type": "float",
+   "unit": "mm",
+   "default": null,
+   "sort_index": 200
+  },
+  {
+   "name": "min_jump_stitch_length_mm",
+   "label": "Minimum jump stitch length",
+   "tooltip": "Overwrite global minimum jump stitch length setting. Shorter distances to the next object will have no lock stitches.",
+   "type": "float",
+   "unit": "mm",
+   "default": null,
+   "sort_index": 201
+  },
+  {
+   "name": "ties",
+   "label": "Allow lock stitches",
+   "tooltip": "Tie thread at the beginning and/or end of this object. Manual stitch will only add lock stitches if force lock stitched is checked.",
+   "type": "dropdown",
+   "options": [
+    "Both",
+    "Before",
+    "After",
+    "Neither"
+   ],
+   "default": 0,
+   "sort_index": 202
+  },
+  {
+   "name": "force_lock_stitches",
+   "label": "Force lock stitches",
+   "tooltip": "Sew lock stitches after sewing this element, even if the distance to the next object is shorter than defined by the minimum jump stitch length value in the Ink/Stitch preferences.",
+   "type": "boolean",
+   "default": false,
+   "sort_index": 203
+  },
+  {
+   "name": "lock_start",
+   "label": "Tack stitch",
+   "tooltip": "Tack down stitch type",
+   "type": "combo",
+   "default": "half_stitch",
+   "options": [
+    {
+     "id": "half_stitch",
+     "name": "Half Stitch",
+     "hidden": false
+    },
+    {
+     "id": "arrow",
+     "name": "Arrow",
+     "hidden": false
+    },
+    {
+     "id": "back_forth",
+     "name": "Back and forth",
+     "hidden": false
+    },
+    {
+     "id": "bowtie",
+     "name": "Bowtie",
+     "hidden": false
+    },
+    {
+     "id": "cross",
+     "name": "Cross",
+     "hidden": false
+    },
+    {
+     "id": "star",
+     "name": "Star",
+     "hidden": false
+    },
+    {
+     "id": "simple",
+     "name": "Simple",
+     "hidden": false
+    },
+    {
+     "id": "triangle",
+     "name": "Triangle",
+     "hidden": false
+    },
+    {
+     "id": "zigzag",
+     "name": "Zig-zag",
+     "hidden": false
+    },
+    {
+     "id": "custom",
+     "name": "Custom",
+     "hidden": false
+    }
+   ],
+   "sort_index": 204
+  },
+  {
+   "name": "lock_custom_start",
+   "label": "Custom path",
+   "tooltip": "Enter a custom path. For svg paths The last node will not be embroidered, but represents the first stitch of the element.",
+   "type": "string",
+   "default": "",
+   "select_items": [
+    [
+     "lock_start",
+     "custom"
+    ]
+   ],
+   "sort_index": 205
+  },
+  {
+   "name": "lock_start_scale_mm",
+   "label": "Scale tack stitch",
+   "tooltip": "Set stitch length. A 1 in a custom path equals this values.",
+   "type": "float",
+   "unit": "mm",
+   "default": 0.7,
+   "select_items": [
+    [
+     "lock_start",
+     "back_forth"
+    ],
+    [
+     "lock_start",
+     "custom"
+    ]
+   ],
+   "sort_index": 206
+  },
+  {
+   "name": "lock_start_scale_percent",
+   "label": "Scale tack stitch",
+   "tooltip": "Scale tack stitch by this percentage.",
+   "type": "float",
+   "unit": "%",
+   "default": 100,
+   "select_items": [
+    [
+     "lock_start",
+     "arrow"
+    ],
+    [
+     "lock_start",
+     "bowtie"
+    ],
+    [
+     "lock_start",
+     "cross"
+    ],
+    [
+     "lock_start",
+     "star"
+    ],
+    [
+     "lock_start",
+     "simple"
+    ],
+    [
+     "lock_start",
+     "triangle"
+    ],
+    [
+     "lock_start",
+     "zigzag"
+    ],
+    [
+     "lock_start",
+     "custom"
+    ]
+   ],
+   "sort_index": 207
+  },
+  {
+   "name": "lock_end",
+   "label": "Lock stitch",
+   "tooltip": "Lock stitch type",
+   "type": "combo",
+   "default": "half_stitch",
+   "options": [
+    {
+     "id": "half_stitch",
+     "name": "Half Stitch",
+     "hidden": false
+    },
+    {
+     "id": "arrow",
+     "name": "Arrow",
+     "hidden": false
+    },
+    {
+     "id": "back_forth",
+     "name": "Back and forth",
+     "hidden": false
+    },
+    {
+     "id": "bowtie",
+     "name": "Bowtie",
+     "hidden": false
+    },
+    {
+     "id": "cross",
+     "name": "Cross",
+     "hidden": false
+    },
+    {
+     "id": "star",
+     "name": "Star",
+     "hidden": false
+    },
+    {
+     "id": "simple",
+     "name": "Simple",
+     "hidden": false
+    },
+    {
+     "id": "triangle",
+     "name": "Triangle",
+     "hidden": false
+    },
+    {
+     "id": "zigzag",
+     "name": "Zig-zag",
+     "hidden": false
+    },
+    {
+     "id": "custom",
+     "name": "Custom",
+     "hidden": false
+    }
+   ],
+   "sort_index": 208
+  },
+  {
+   "name": "lock_custom_end",
+   "label": "Custom path",
+   "tooltip": "Enter a custom path. For svg paths the first node will not be embroidered, but represents the last stitch of the element.",
+   "type": "string",
+   "default": "",
+   "select_items": [
+    [
+     "lock_end",
+     "custom"
+    ]
+   ],
+   "sort_index": 209
+  },
+  {
+   "name": "lock_end_scale_mm",
+   "label": "Scale lock stitch",
+   "tooltip": "Set length of lock stitches (mm).",
+   "type": "float",
+   "unit": "mm",
+   "default": 0.7,
+   "select_items": [
+    [
+     "lock_end",
+     "back_forth"
+    ],
+    [
+     "lock_end",
+     "custom"
+    ]
+   ],
+   "sort_index": 210
+  },
+  {
+   "name": "lock_end_scale_percent",
+   "label": "Scale lock stitch",
+   "tooltip": "Scale lock stitch by this percentage.",
+   "type": "float",
+   "unit": "%",
+   "default": 100,
+   "select_items": [
+    [
+     "lock_end",
+     "arrow"
+    ],
+    [
+     "lock_end",
+     "bowtie"
+    ],
+    [
+     "lock_end",
+     "cross"
+    ],
+    [
+     "lock_end",
+     "star"
+    ],
+    [
+     "lock_end",
+     "simple"
+    ],
+    [
+     "lock_end",
+     "triangle"
+    ],
+    [
+     "lock_end",
+     "zigzag"
+    ],
+    [
+     "lock_end",
+     "custom"
+    ]
+   ],
+   "sort_index": 211
+  },
+  {
+   "name": "trim_after",
+   "label": "Trim After",
+   "tooltip": "Add a TRIM command after stitching this object.",
+   "type": "boolean",
+   "default": false,
+   "sort_index": 212
+  },
+  {
+   "name": "stop_after",
+   "label": "Stop After",
+   "tooltip": "Add a STOP command after stitching this object.",
+   "type": "boolean",
+   "default": false,
+   "sort_index": 213
+  }
+ ],
+ "fill": [
+  {
+   "name": "fill_underlay",
+   "label": "Underlay",
+   "type": "toggle",
+   "group": "Fill Underlay",
+   "default": true
+  },
+  {
+   "name": "fill_underlay_angle",
+   "label": "Fill angle",
+   "tooltip": "Default: fill angle + 90 deg. Insert a list for multiple layers separated by a space.",
+   "unit": "deg",
+   "group": "Fill Underlay",
+   "type": "float"
+  },
+  {
+   "name": "fill_underlay_row_spacing_mm",
+   "label": "Row spacing",
+   "tooltip": "default: 3x fill row spacing",
+   "unit": "mm",
+   "group": "Fill Underlay",
+   "type": "float"
+  },
+  {
+   "name": "fill_underlay_max_stitch_length_mm",
+   "label": "Max stitch length",
+   "tooltip": "default: equal to fill max stitch length",
+   "unit": "mm",
+   "group": "Fill Underlay",
+   "type": "float"
+  },
+  {
+   "name": "fill_underlay_inset_mm",
+   "label": "Inset",
+   "tooltip": "Shrink the shape before doing underlay, to prevent underlay from showing around the outside of the fill.",
+   "unit": "mm",
+   "group": "Fill Underlay",
+   "type": "float",
+   "default": 0
+  },
+  {
+   "name": "fill_underlay_skip_last",
+   "label": "Skip last stitch in each row",
+   "tooltip": "The last stitch in each row is quite close to the first stitch in the next row.  Skipping it decreases stitch count and density.",
+   "group": "Fill Underlay",
+   "type": "boolean",
+   "default": false
+  },
+  {
+   "name": "underlay_underpath",
+   "label": "Underpath",
+   "tooltip": "Travel inside the shape when moving from section to section.  Underpath stitches avoid traveling in the direction of the row angle so that they are not visible.  This gives them a jagged appearance.",
+   "group": "Fill Underlay",
+   "type": "boolean",
+   "default": true
+  },
+  {
+   "name": "fill",
+   "label": "Fill stitching",
+   "type": "toggle",
+   "default": true,
+   "sort_index": 1
+  },
+  {
+   "name": "fill_method",
+   "label": "Fill method",
+   "type": "combo",
+   "default": 0,
+   "options": [
+    {
+     "id": "tatami_fill",
+     "name": "Tatami Fill",
+     "hidden": false
+    },
+    {
+     "id": "circular_fill",
+     "name": "Circular Fill",
+     "hidden": false
+    },
+    {
+     "id": "contour_fill",
+     "name": "Contour Fill",
+     "hidden": false
+    },
+    {
+     "id": "cross_stitch",
+     "name": "Cross Stitch",
+     "hidden": false
+    },
+    {
+     "id": "guided_fill",
+     "name": "Guided Fill",
+     "hidden": false
+    },
+    {
+     "id": "linear_gradient_fill",
+     "name": "Linear Gradient Fill",
+     "hidden": false
+    },
+    {
+     "id": "meander_fill",
+     "name": "Meander Fill",
+     "hidden": false
+    },
+    {
+     "id": "tartan_fill",
+     "name": "Tartan Fill",
+     "hidden": false
+    },
+    {
+     "id": "legacy_fill",
+     "name": "Legacy Fill",
+     "hidden": false
+    }
+   ],
+   "sort_index": 2
+  },
+  {
+   "name": "cross_stitch_method",
+   "label": "Cross stitch method",
+   "type": "combo",
+   "default": 0,
+   "options": [
+    {
+     "id": "simple_cross",
+     "name": "Cross",
+     "hidden": false
+    },
+    {
+     "id": "simple_cross_flipped",
+     "name": "Cross Flipped",
+     "hidden": false
+    },
+    {
+     "id": "half_cross",
+     "name": "Half Cross",
+     "hidden": false
+    },
+    {
+     "id": "half_cross_flipped",
+     "name": "Half Cross Flipped",
+     "hidden": false
+    },
+    {
+     "id": "upright_cross",
+     "name": "Upright Cross",
+     "hidden": false
+    },
+    {
+     "id": "upright_cross_flipped",
+     "name": "Upright Cross Flipped",
+     "hidden": false
+    },
+    {
+     "id": "dense_upright_cross",
+     "name": "Dense Upright Cross",
+     "hidden": false
+    },
+    {
+     "id": "dense_upright_cross_flipped",
+     "name": "Dense Upright Cross Flipped",
+     "hidden": false
+    },
+    {
+     "id": "double_cross",
+     "name": "Double Cross",
+     "hidden": false
+    },
+    {
+     "id": "double_cross_flipped",
+     "name": "Double Cross Flipped",
+     "hidden": false
+    },
+    {
+     "id": "smyrna_cross",
+     "name": "Smyrna Cross",
+     "hidden": false
+    },
+    {
+     "id": "smyrna_cross_flipped",
+     "name": "Smyrna Cross Flipped",
+     "hidden": false
+    }
+   ],
+   "select_items": [
+    [
+     "fill_method",
+     "cross_stitch"
+    ]
+   ],
+   "sort_index": 9
+  },
+  {
+   "name": "guided_fill_strategy",
+   "label": "Guided Fill Strategy",
+   "type": "dropdown",
+   "default": 0,
+   "options": [
+    "Copy",
+    "Parallel Offset",
+    "Buffer"
+   ],
+   "select_items": [
+    [
+     "fill_method",
+     "guided_fill"
+    ]
+   ],
+   "sort_index": 10,
+   "tooltip": "Copy (the default) will fill the shape with shifted copies of the line. Parallel offset will ensure that each line is always a consistent distance from its neighbor. Sharp corners may be introduced."
+  },
+  {
+   "name": "contour_strategy",
+   "label": "Contour Fill Strategy",
+   "type": "dropdown",
+   "default": 0,
+   "options": [
+    "Inner to Outer",
+    "Single spiral",
+    "Double spiral"
+   ],
+   "select_items": [
+    [
+     "fill_method",
+     "contour_fill"
+    ]
+   ],
+   "sort_index": 10
+  },
+  {
+   "name": "meander_pattern",
+   "label": "Meander Pattern",
+   "type": "combo",
+   "default": 0,
+   "options": [
+    {
+     "id": "N3-11a",
+     "name": "N3-11a",
+     "hidden": false
+    },
+    {
+     "id": "N3-12",
+     "name": "N3-12",
+     "hidden": false
+    },
+    {
+     "id": "N3-16a",
+     "name": "N3-16a",
+     "hidden": false
+    },
+    {
+     "id": "N3-17",
+     "name": "N3-17",
+     "hidden": false
+    },
+    {
+     "id": "N3-18",
+     "name": "N3-18",
+     "hidden": false
+    },
+    {
+     "id": "N3-18-modified",
+     "name": "N3-18-modified",
+     "hidden": false
+    },
+    {
+     "id": "N3-20",
+     "name": "N3-20",
+     "hidden": false
+    },
+    {
+     "id": "N3-23b",
+     "name": "N3-23b",
+     "hidden": false
+    },
+    {
+     "id": "N3-25c",
+     "name": "N3-25c",
+     "hidden": false
+    },
+    {
+     "id": "N3-26b",
+     "name": "N3-26b",
+     "hidden": false
+    },
+    {
+     "id": "N3-27",
+     "name": "N3-27",
+     "hidden": false
+    },
+    {
+     "id": "N3-30a",
+     "name": "N3-30a",
+     "hidden": false
+    },
+    {
+     "id": "N3-51b",
+     "name": "N3-51b",
+     "hidden": false
+    },
+    {
+     "id": "N3-57f-modified",
+     "name": "N3-57f-modified",
+     "hidden": false
+    },
+    {
+     "id": "N3-58b",
+     "name": "N3-58b",
+     "hidden": false
+    },
+    {
+     "id": "N3-6",
+     "name": "N3-6",
+     "hidden": false
+    },
+    {
+     "id": "N3-7",
+     "name": "N3-7",
+     "hidden": false
+    },
+    {
+     "id": "N3-8a",
+     "name": "N3-8a",
+     "hidden": false
+    },
+    {
+     "id": "N3-8a-modified",
+     "name": "N3-8a-modified",
+     "hidden": false
+    },
+    {
+     "id": "N3-8b",
+     "name": "N3-8b",
+     "hidden": false
+    },
+    {
+     "id": "N4-13b",
+     "name": "N4-13b",
+     "hidden": false
+    },
+    {
+     "id": "N4-13c",
+     "name": "N4-13c",
+     "hidden": false
+    },
+    {
+     "id": "N4-13d",
+     "name": "N4-13d",
+     "hidden": false
+    },
+    {
+     "id": "N4-13e",
+     "name": "N4-13e",
+     "hidden": false
+    },
+    {
+     "id": "N4-13f",
+     "name": "N4-13f",
+     "hidden": false
+    },
+    {
+     "id": "N4-16a",
+     "name": "N4-16a",
+     "hidden": false
+    },
+    {
+     "id": "N4-19",
+     "name": "N4-19",
+     "hidden": false
+    },
+    {
+     "id": "N4-20",
+     "name": "N4-20",
+     "hidden": false
+    },
+    {
+     "id": "N4-21c",
+     "name": "N4-21c",
+     "hidden": false
+    },
+    {
+     "id": "N4-22",
+     "name": "N4-22",
+     "hidden": false
+    },
+    {
+     "id": "N4-23a",
+     "name": "N4-23a",
+     "hidden": false
+    },
+    {
+     "id": "N4-23c",
+     "name": "N4-23c",
+     "hidden": false
+    },
+    {
+     "id": "N4-27",
+     "name": "N4-27",
+     "hidden": false
+    },
+    {
+     "id": "N4-29e",
+     "name": "N4-29e",
+     "hidden": false
+    },
+    {
+     "id": "N4-29f",
+     "name": "N4-29f",
+     "hidden": false
+    },
+    {
+     "id": "N4-31",
+     "name": "N4-31",
+     "hidden": false
+    },
+    {
+     "id": "N4-38",
+     "name": "N4-38",
+     "hidden": false
+    },
+    {
+     "id": "N4-42e",
+     "name": "N4-42e",
+     "hidden": false
+    },
+    {
+     "id": "N4-44",
+     "name": "N4-44",
+     "hidden": false
+    },
+    {
+     "id": "N4-52",
+     "name": "N4-52",
+     "hidden": false
+    },
+    {
+     "id": "N4-54d",
+     "name": "N4-54d",
+     "hidden": false
+    },
+    {
+     "id": "N4-5a",
+     "name": "N4-5a",
+     "hidden": false
+    },
+    {
+     "id": "N4-5a-2",
+     "name": "N4-5a-2",
+     "hidden": false
+    },
+    {
+     "id": "N4-82",
+     "name": "N4-82",
+     "hidden": false
+    },
+    {
+     "id": "N4-85d",
+     "name": "N4-85d",
+     "hidden": false
+    },
+    {
+     "id": "N5-1e1",
+     "name": "N5-1e1",
+     "hidden": false
+    },
+    {
+     "id": "N5-1q2",
+     "name": "N5-1q2",
+     "hidden": false
+    },
+    {
+     "id": "N5-1t",
+     "name": "N5-1t",
+     "hidden": false
+    },
+    {
+     "id": "N6-1",
+     "name": "N6-1",
+     "hidden": false
+    },
+    {
+     "id": "N6-2",
+     "name": "N6-2",
+     "hidden": false
+    },
+    {
+     "id": "N6-5b",
+     "name": "N6-5b",
+     "hidden": false
+    },
+    {
+     "id": "N6-6a",
+     "name": "N6-6a",
+     "hidden": false
+    },
+    {
+     "id": "N6-6c",
+     "name": "N6-6c",
+     "hidden": false
+    },
+    {
+     "id": "NC5-11a",
+     "name": "NC5-11a",
+     "hidden": false
+    },
+    {
+     "id": "NC5-20a",
+     "name": "NC5-20a",
+     "hidden": false
+    },
+    {
+     "id": "P3-1",
+     "name": "P3-1",
+     "hidden": false
+    },
+    {
+     "id": "P3-12",
+     "name": "P3-12",
+     "hidden": false
+    },
+    {
+     "id": "P4-1",
+     "name": "P4-1",
+     "hidden": false
+    },
+    {
+     "id": "P4-10",
+     "name": "P4-10",
+     "hidden": false
+    },
+    {
+     "id": "P4-15",
+     "name": "P4-15",
+     "hidden": false
+    },
+    {
+     "id": "P4-19",
+     "name": "P4-19",
+     "hidden": false
+    },
+    {
+     "id": "P4-23",
+     "name": "P4-23",
+     "hidden": false
+    },
+    {
+     "id": "P4-24",
+     "name": "P4-24",
+     "hidden": false
+    },
+    {
+     "id": "P4-25",
+     "name": "P4-25",
+     "hidden": false
+    },
+    {
+     "id": "P4-43",
+     "name": "P4-43",
+     "hidden": false
+    },
+    {
+     "id": "P4-43-modified",
+     "name": "P4-43-modified",
+     "hidden": false
+    },
+    {
+     "id": "P4-47",
+     "name": "P4-47",
+     "hidden": false
+    },
+    {
+     "id": "P5-10_11",
+     "name": "P5-10_11",
+     "hidden": false
+    },
+    {
+     "id": "P5-19",
+     "name": "P5-19",
+     "hidden": false
+    },
+    {
+     "id": "P5-23_24",
+     "name": "P5-23_24",
+     "hidden": false
+    },
+    {
+     "id": "P5-4",
+     "name": "P5-4",
+     "hidden": false
+    },
+    {
+     "id": "P6-6_11",
+     "name": "P6-6_11",
+     "hidden": false
+    },
+    {
+     "id": "diamond-square",
+     "name": "diamonds and squares",
+     "hidden": false
+    },
+    {
+     "id": "hexagon",
+     "name": "hexagonal lattice",
+     "hidden": false
+    },
+    {
+     "id": "weird-one",
+     "name": "weird one",
+     "hidden": false
+    }
+   ],
+   "select_items": [
+    [
+     "fill_method",
+     "meander_fill"
+    ]
+   ],
+   "sort_index": 10
+  },
+  {
+   "name": "join_style",
+   "label": "Join Style",
+   "type": "dropdown",
+   "default": 0,
+   "options": [
+    "Round",
+    "Mitered",
+    "Beveled"
+   ],
+   "select_items": [
+    [
+     "fill_method",
+     "contour_fill"
+    ]
+   ],
+   "sort_index": 11
+  },
+  {
+   "name": "meander_angle",
+   "label": "Meander pattern angle",
+   "type": "float",
+   "unit": "degrees",
+   "default": 0,
+   "select_items": [
+    [
+     "fill_method",
+     "meander_fill"
+    ]
+   ],
+   "sort_index": 11
+  },
+  {
+   "name": "cross_thread_count",
+   "label": "Thread count",
+   "tooltip": "Defines the thread count for each stitch.\nThread count must be an even number.\nHalf crosses are stitched with an odd thread count.",
+   "type": "int",
+   "select_items": [
+    [
+     "fill_method",
+     "cross_stitch"
+    ]
+   ],
+   "default": 4,
+   "sort_index": 11
+  },
+  {
+   "name": "pattern_size_mm",
+   "label": "Pattern size",
+   "tooltip": "Cross stitch pattern size in mm, x and y values are separated by a space. Only one input value returns a square pattern.",
+   "select_items": [
+    [
+     "fill_method",
+     "cross_stitch"
+    ]
+   ],
+   "unit": "mm (x y)",
+   "type": "float",
+   "default": 3,
+   "sort_index": 11
+  },
+  {
+   "name": "avoid_self_crossing",
+   "label": "Avoid self-crossing",
+   "type": "boolean",
+   "default": false,
+   "select_items": [
+    [
+     "fill_method",
+     "contour_fill"
+    ]
+   ],
+   "sort_index": 12
+  },
+  {
+   "name": "meander_scale_percent",
+   "label": "Meander pattern scale",
+   "tooltip": "Percentage to stretch or compress the meander pattern.  You can scale horizontally and vertically individually by giving two percentages separated by a space. ",
+   "type": "float",
+   "unit": "%",
+   "default": 100,
+   "select_items": [
+    [
+     "fill_method",
+     "meander_fill"
+    ]
+   ],
+   "sort_index": 12
+  },
+  {
+   "name": "canvas_grid_origin",
+   "label": "Align grid with canvas",
+   "tooltip": "This ensures good alignment for adjacent cross stitch areas, but it also means that the outcome may change when the element is moved off the grid.\n\nDisable this option to ensure, that this element stitches the same, independently on its position on the canvas.",
+   "select_items": [
+    [
+     "fill_method",
+     "cross_stitch"
+    ]
+   ],
+   "type": "boolean",
+   "default": true,
+   "sort_index": 12
+  },
+  {
+   "name": "clockwise",
+   "label": "Clockwise",
+   "type": "boolean",
+   "default": true,
+   "select_items": [
+    [
+     "fill_method",
+     "contour_fill"
+    ]
+   ],
+   "sort_index": 13
+  },
+  {
+   "name": "clip",
+   "label": "Clip path",
+   "tooltip": "Constrain stitching to the shape.  Useful when smoothing and expand are used.",
+   "type": "boolean",
+   "default": false,
+   "select_items": [
+    [
+     "fill_method",
+     "meander_fill"
+    ]
+   ],
+   "sort_index": 13
+  },
+  {
+   "name": "cross_offset_mm",
+   "label": "Grid Offset",
+   "tooltip": "Shifts the cross stitch grid by given values. X and Y values are separated by a space. Only one input value offsets the pattern evenly for x and y.",
+   "select_items": [
+    [
+     "fill_method",
+     "cross_stitch"
+    ]
+   ],
+   "unit": "mm (x y)",
+   "type": "float",
+   "default": 0,
+   "sort_index": 13
+  },
+  {
+   "name": "smoothness_mm",
+   "label": "Smoothness",
+   "tooltip": "Smooth the stitch path.  Smoothness limits how far the smoothed stitch path is allowed to deviate from the original path.  Try low numbers like 0.2.  Hint: a lower running stitch tolerance may be needed too.",
+   "type": "float",
+   "unit": "mm",
+   "default": 0,
+   "select_items": [
+    [
+     "fill_method",
+     "contour_fill"
+    ],
+    [
+     "fill_method",
+     "guided_fill"
+    ],
+    [
+     "fill_method",
+     "meander_fill"
+    ]
+   ],
+   "sort_index": 14
+  },
+  {
+   "name": "cross_rotation",
+   "label": "Grid Rotation",
+   "tooltip": "Rotates the cross stitch grid by the given value.",
+   "select_items": [
+    [
+     "fill_method",
+     "cross_stitch"
+    ]
+   ],
+   "unit": "deg",
+   "type": "float",
+   "default": 0,
+   "sort_index": 14
+  },
+  {
+   "name": "fill_coverage",
+   "label": "Fill coverage",
+   "tooltip": "Percentage of overlap for each cross with the fill area",
+   "type": "int",
+   "default": "50",
+   "unit": "%",
+   "select_items": [
+    [
+     "fill_method",
+     "cross_stitch"
+    ]
+   ],
+   "sort_index": 15
+  },
+  {
+   "name": "expand_mm",
+   "label": "Expand",
+   "tooltip": "Expand the shape before fill stitching, to compensate for gaps between shapes.  Negative values contract instead.",
+   "unit": "mm",
+   "type": "float",
+   "default": 0,
+   "sort_index": 20
+  },
+  {
+   "name": "gap_fill_rows",
+   "label": "Gap Filling",
+   "tooltip": "Add extra rows to compensate for gaps between sections caused by distortion.Rows are always added in pairs, so this number will be rounded up to the nearest multiple of 2.",
+   "unit": "rows",
+   "type": "int",
+   "default": 0,
+   "sort_index": 21,
+   "select_items": [
+    [
+     "fill_method",
+     "tatami_fill"
+    ]
+   ]
+  },
+  {
+   "name": "angle",
+   "label": "Angle of lines of stitches",
+   "tooltip": "The angle increases in a counter-clockwise direction.  0 is horizontal.  Negative angles are allowed.",
+   "unit": "deg",
+   "type": "float",
+   "sort_index": 21,
+   "select_items": [
+    [
+     "fill_method",
+     "tatami_fill"
+    ],
+    [
+     "fill_method",
+     "legacy_fill"
+    ]
+   ],
+   "default": 0
+  },
+  {
+   "name": "guided_fill_angle",
+   "label": "Guide copy angle",
+   "tooltip": "Angle for guide line shifting. Changing the angle may have a huge impact on the actual spacing between the rows. Ensure the guide line is large enough to fill the area when shifted into the given angle.",
+   "unit": "deg",
+   "type": "float",
+   "sort_index": 21,
+   "select_items": [
+    [
+     "fill_method",
+     "guided_fill"
+    ],
+    [
+     "guided_fill_strategy",
+     0
+    ]
+   ],
+   "default": null
+  },
+  {
+   "name": "tartan_angle",
+   "label": "Angle of lines of stitches",
+   "tooltip": "Relative to the tartan stripe direction.",
+   "unit": "deg",
+   "type": "float",
+   "sort_index": 21,
+   "select_items": [
+    [
+     "fill_method",
+     "tartan_fill"
+    ]
+   ],
+   "default": -45
+  },
+  {
+   "name": "max_stitch_length_mm",
+   "label": "Maximum fill stitch length",
+   "tooltip": "The length of each stitch in a row.  Shorter stitch may be used at the start or end of a row.",
+   "unit": "mm",
+   "sort_index": 22,
+   "type": "float",
+   "select_items": [
+    [
+     "fill_method",
+     "tatami_fill"
+    ],
+    [
+     "fill_method",
+     "contour_fill"
+    ],
+    [
+     "fill_method",
+     "guided_fill"
+    ],
+    [
+     "fill_method",
+     "linear_gradient_fill"
+    ],
+    [
+     "fill_method",
+     "tartan_fill"
+    ],
+    [
+     "fill_method",
+     "legacy_fill"
+    ]
+   ],
+   "default": 4.0
+  },
+  {
+   "name": "row_spacing_mm",
+   "label": "Spacing between rows",
+   "tooltip": "Distance between rows of stitches.",
+   "unit": "mm",
+   "sort_index": 23,
+   "type": "float",
+   "select_items": [
+    [
+     "fill_method",
+     "tatami_fill"
+    ],
+    [
+     "fill_method",
+     "contour_fill"
+    ],
+    [
+     "fill_method",
+     "guided_fill"
+    ],
+    [
+     "fill_method",
+     "circular_fill"
+    ],
+    [
+     "fill_method",
+     "linear_gradient_fill"
+    ],
+    [
+     "fill_method",
+     "tartan_fill"
+    ],
+    [
+     "fill_method",
+     "legacy_fill"
+    ]
+   ],
+   "default": 0.25
+  },
+  {
+   "name": "max_cross_stitch_length_mm",
+   "label": "Maximum stitch length",
+   "tooltip": "The length of each stitch in a row.  Shorter stitch may be used at the start or end of a row.",
+   "unit": "mm",
+   "sort_index": 23,
+   "type": "float",
+   "select_items": [
+    [
+     "fill_method",
+     "cross_stitch"
+    ]
+   ],
+   "default": 11.0
+  },
+  {
+   "name": "end_row_spacing_mm",
+   "label": "End row spacing",
+   "tooltip": "Increases or decreases the row spacing towards the end.",
+   "unit": "mm",
+   "sort_index": 24,
+   "type": "float",
+   "select_items": [
+    [
+     "fill_method",
+     "tatami_fill"
+    ],
+    [
+     "fill_method",
+     "circular_fill"
+    ],
+    [
+     "fill_method",
+     "legacy_fill"
+    ]
+   ],
+   "default": null
+  },
+  {
+   "name": "stitch_position_method",
+   "label": "Stitch position method",
+   "tooltip": "Flexible: adapts stitch lenghts accordingly to the tolerance value while keeping stitch length consistent on each curve segment.\nFlexible (stagger): adapts stitch length accordingly to the tolerance value while also optimizing for stagger.",
+   "type": "combo",
+   "default": 0,
+   "options": [
+    {
+     "id": "flexible",
+     "name": "Flexible",
+     "hidden": false
+    },
+    {
+     "id": "flexible_stagger",
+     "name": "Flexible (stagger)",
+     "hidden": false
+    }
+   ],
+   "select_items": [
+    [
+     "fill_method",
+     "guided_fill"
+    ]
+   ],
+   "sort_index": 25
+  },
+  {
+   "name": "staggers",
+   "label": "Stagger rows this many times before repeating",
+   "tooltip": "Length of the cycle by which successive stitch rows are staggered. Fractional values are allowed and can have less visible diagonals than integer values.",
+   "type": "int",
+   "sort_index": 26,
+   "select_items": [
+    [
+     "fill_method",
+     "tatami_fill"
+    ],
+    [
+     "fill_method",
+     "guided_fill"
+    ],
+    [
+     "fill_method",
+     "linear_gradient_fill"
+    ],
+    [
+     "fill_method",
+     "tartan_fill"
+    ],
+    [
+     "fill_method",
+     "legacy_fill"
+    ]
+   ],
+   "default": 4
+  },
+  {
+   "name": "pull_compensation_mm",
+   "label": "Pull compensation",
+   "tooltip": "Fill stitch can pull the fabric together, resulting in a shape narrower than you draw in Inkscape. This setting expands each row of stitches outward from the center of the row by a fixed length. Two values separated by a space may be used for an asymmetric effect.",
+   "select_items": [
+    [
+     "fill_method",
+     "tatami_fill"
+    ]
+   ],
+   "unit": "mm (each side)",
+   "type": "float",
+   "default": 0,
+   "sort_index": 26
+  },
+  {
+   "name": "pull_compensation_percent",
+   "label": "Pull compensation percentage",
+   "tooltip": "Additional pull compensation which varies as a percentage of row width. Two values separated by a space may be used for an asymmetric effect.",
+   "select_items": [
+    [
+     "fill_method",
+     "tatami_fill"
+    ]
+   ],
+   "unit": "% (each side)",
+   "type": "float",
+   "default": 0,
+   "sort_index": 27
+  },
+  {
+   "name": "skip_last",
+   "label": "Skip last stitch in each row",
+   "tooltip": "The last stitch in each row is quite close to the first stitch in the next row.  Skipping it decreases stitch count and density.",
+   "type": "boolean",
+   "sort_index": 30,
+   "select_items": [
+    [
+     "fill_method",
+     "tatami_fill"
+    ],
+    [
+     "fill_method",
+     "guided_fill"
+    ],
+    [
+     "fill_method",
+     "linear_gradient_fill"
+    ],
+    [
+     "fill_method",
+     "legacy_fill"
+    ]
+   ],
+   "default": false
+  },
+  {
+   "name": "flip",
+   "label": "Flip fill (start right-to-left)",
+   "tooltip": "The flip option can help you with routing your stitch path.  When you enable flip, stitching goes from right-to-left instead of left-to-right.",
+   "type": "boolean",
+   "sort_index": 31,
+   "select_items": [
+    [
+     "fill_method",
+     "legacy_fill"
+    ]
+   ],
+   "default": false
+  },
+  {
+   "name": "reverse",
+   "label": "Reverse fill",
+   "tooltip": "Reverses fill path.",
+   "type": "boolean",
+   "sort_index": 32,
+   "select_items": [
+    [
+     "fill_method",
+     "legacy_fill"
+    ]
+   ],
+   "default": false
+  },
+  {
+   "name": "stop_at_ending_point",
+   "label": "Stop at ending point",
+   "tooltip": "If this option is disabled, the ending point will only be used to define a general direction for stitch routing. When enabled the last section will end at the defined spot.",
+   "type": "boolean",
+   "sort_index": 33,
+   "select_items": [
+    [
+     "fill_method",
+     "linear_gradient_fill"
+    ],
+    [
+     "fill_method",
+     "tartan_fill"
+    ]
+   ],
+   "default": false
+  },
+  {
+   "name": "underpath",
+   "label": "Underpath",
+   "tooltip": "Travel inside the shape when moving from section to section.  Underpath stitches avoid traveling in the direction of the row angle so that they are not visible.  This gives them a jagged appearance.",
+   "type": "boolean",
+   "default": true,
+   "select_items": [
+    [
+     "fill_method",
+     "tatami_fill"
+    ],
+    [
+     "fill_method",
+     "guided_fill"
+    ],
+    [
+     "fill_method",
+     "circular_fill"
+    ]
+   ],
+   "sort_index": 40
+  },
+  {
+   "name": "running_stitch_length_mm",
+   "label": "Running stitch length",
+   "tooltip": "Length of stitches around the outline of the fill region used when moving from section to section. Also used for meander and circular fill.",
+   "unit": "mm",
+   "type": "float",
+   "default": 2.5,
+   "select_items": [
+    [
+     "fill_method",
+     "tatami_fill"
+    ],
+    [
+     "fill_method",
+     "guided_fill"
+    ],
+    [
+     "fill_method",
+     "meander_fill"
+    ],
+    [
+     "fill_method",
+     "circular_fill"
+    ],
+    [
+     "fill_method",
+     "linear_gradient_fill"
+    ],
+    [
+     "fill_method",
+     "tartan_fill"
+    ]
+   ],
+   "sort_index": 41
+  },
+  {
+   "name": "running_stitch_tolerance_mm",
+   "label": "Running stitch tolerance",
+   "tooltip": "Determines how hard Ink/Stitch tries to avoid stitching outside the shape.Lower numbers are less likely to stitch outside the shape but require more stitches.",
+   "unit": "mm",
+   "type": "float",
+   "default": 0.1,
+   "select_items": [
+    [
+     "fill_method",
+     "tatami_fill"
+    ],
+    [
+     "fill_method",
+     "contour_fill"
+    ],
+    [
+     "fill_method",
+     "guided_fill"
+    ],
+    [
+     "fill_method",
+     "meander_fill"
+    ],
+    [
+     "fill_method",
+     "circular_fill"
+    ],
+    [
+     "fill_method",
+     "linear_gradient_fill"
+    ],
+    [
+     "fill_method",
+     "tartan_fill"
+    ]
+   ],
+   "sort_index": 43
+  },
+  {
+   "name": "enable_random_stitch_length",
+   "label": "Randomize stitch length",
+   "tooltip": "Randomize stitch length and phase instead of dividing evenly or staggering. This is recommended for closely-spaced curved fills to avoid Moiré artefacts.",
+   "type": "boolean",
+   "enables": [
+    "random_stitch_length_jitter_percent"
+   ],
+   "select_items": [
+    [
+     "fill_method",
+     "tatami_fill"
+    ],
+    [
+     "fill_method",
+     "contour_fill"
+    ],
+    [
+     "fill_method",
+     "guided_fill"
+    ],
+    [
+     "fill_method",
+     "circular_fill"
+    ],
+    [
+     "fill_method",
+     "linear_gradient_fill"
+    ]
+   ],
+   "default": false,
+   "sort_index": 44
+  },
+  {
+   "name": "random_stitch_length_jitter_percent",
+   "label": "Random stitch length jitter",
+   "tooltip": "Amount to vary the length of each stitch by when randomizing.",
+   "unit": "± %",
+   "type": "float",
+   "select_items": [
+    [
+     "fill_method",
+     "tatami_fill"
+    ],
+    [
+     "fill_method",
+     "contour_fill"
+    ],
+    [
+     "fill_method",
+     "guided_fill"
+    ],
+    [
+     "fill_method",
+     "circular_fill"
+    ],
+    [
+     "fill_method",
+     "linear_gradient_fill"
+    ]
+   ],
+   "default": 10,
+   "sort_index": 46
+  },
+  {
+   "name": "repeats",
+   "label": "Repeats",
+   "tooltip": "Defines how many times to run down and back along the path.",
+   "type": "int",
+   "default": "1",
+   "select_items": [
+    [
+     "fill_method",
+     "meander_fill"
+    ],
+    [
+     "fill_method",
+     "contour_fill"
+    ],
+    [
+     "fill_method",
+     "circular_fill"
+    ]
+   ],
+   "sort_index": 50
+  },
+  {
+   "name": "bean_stitch_repeats",
+   "label": "Bean stitch number of repeats",
+   "tooltip": "Backtrack each stitch this many times.  A value of 1 would triple each stitch (forward, back, forward).  A value of 2 would quintuple each stitch, etc.\n\nA pattern with various repeats can be created with a list of values separated by a space.",
+   "type": "str",
+   "select_items": [
+    [
+     "fill_method",
+     "meander_fill"
+    ],
+    [
+     "fill_method",
+     "circular_fill"
+    ],
+    [
+     "fill_method",
+     "contour_fill"
+    ],
+    [
+     "fill_method",
+     "guided_fill"
+    ],
+    [
+     "fill_method",
+     "tartan_fill"
+    ]
+   ],
+   "default": 0,
+   "sort_index": 51
+  },
+  {
+   "name": "zigzag_spacing_mm",
+   "label": "Zig-zag spacing (peak-to-peak)",
+   "tooltip": "Length of stitches in zig-zag mode.",
+   "unit": "mm",
+   "type": "float",
+   "select_items": [
+    [
+     "fill_method",
+     "meander_fill"
+    ]
+   ],
+   "default": 0,
+   "sort_index": 60
+  },
+  {
+   "name": "zigzag_width_mm",
+   "label": "Zig-zag width",
+   "tooltip": "Width of the zig-zag line.",
+   "unit": "mm",
+   "type": "float",
+   "select_items": [
+    [
+     "fill_method",
+     "meander_fill"
+    ]
+   ],
+   "default": 3,
+   "sort_index": 61
+  },
+  {
+   "name": "rows_per_thread",
+   "label": "Rows per tartan thread",
+   "tooltip": "Consecutive rows of the same color",
+   "type": "int",
+   "default": "2",
+   "select_items": [
+    [
+     "fill_method",
+     "tartan_fill"
+    ]
+   ],
+   "sort_index": 62
+  },
+  {
+   "name": "herringbone_width_mm",
+   "label": "Herringbone width",
+   "tooltip": "Defines width of a herringbone pattern. Use 0 for regular rows.",
+   "unit": "mm",
+   "type": "int",
+   "default": 0,
+   "select_items": [
+    [
+     "fill_method",
+     "tartan_fill"
+    ]
+   ],
+   "sort_index": 63
+  },
+  {
+   "name": "random_seed",
+   "label": "Random seed",
+   "tooltip": "Use a specific seed for randomized attributes. Uses the element ID if empty.",
+   "select_items": [
+    [
+     "fill_method",
+     "tatami_fill"
+    ],
+    [
+     "fill_method",
+     "contour_fill"
+    ],
+    [
+     "fill_method",
+     "guided_fill"
+    ],
+    [
+     "fill_method",
+     "circular_fill"
+    ],
+    [
+     "fill_method",
+     "meander_fill"
+    ],
+    [
+     "fill_method",
+     "linear_gradient_fill"
+    ]
+   ],
+   "type": "random_seed",
+   "default": "",
+   "sort_index": 100
+  }
+ ],
+ "stroke": [
+  {
+   "name": "satin_column",
+   "label": "Running stitch along paths",
+   "type": "toggle",
+   "inverse": true
+  },
+  {
+   "name": "stroke_method",
+   "label": "Method",
+   "type": "combo",
+   "default": 0,
+   "options": [
+    {
+     "id": "running_stitch",
+     "name": "Running Stitch / Bean Stitch",
+     "hidden": false
+    },
+    {
+     "id": "ripple_stitch",
+     "name": "Ripple Stitch",
+     "hidden": false
+    },
+    {
+     "id": "zigzag_stitch",
+     "name": "ZigZag Stitch",
+     "hidden": false
+    },
+    {
+     "id": "manual_stitch",
+     "name": "Manual Stitch",
+     "hidden": false
+    }
+   ],
+   "sort_index": 0
+  },
+  {
+   "name": "repeats",
+   "label": "Repeats",
+   "tooltip": "Defines how many times to run down and back along the path.",
+   "type": "int",
+   "select_items": [
+    [
+     "stroke_method",
+     "running_stitch"
+    ],
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ],
+    [
+     "stroke_method",
+     "zigzag_stitch"
+    ]
+   ],
+   "default": "1",
+   "sort_index": 2
+  },
+  {
+   "name": "bean_stitch_repeats",
+   "label": "Bean stitch number of repeats",
+   "tooltip": "Backtrack each stitch this many times.  A value of 1 would triple each stitch (forward, back, forward).  A value of 2 would quintuple each stitch, etc.\n\nA pattern with various repeats can be created with a list of values separated by a space.",
+   "type": "str",
+   "select_items": [
+    [
+     "stroke_method",
+     "running_stitch"
+    ],
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ],
+    [
+     "stroke_method",
+     "manual_stitch"
+    ],
+    [
+     "stroke_method",
+     "zigzag_stitch"
+    ]
+   ],
+   "default": 0,
+   "sort_index": 3
+  },
+  {
+   "name": "manual_pattern_placement",
+   "label": "Manual stitch placement",
+   "tooltip": "No extra stitches will be added to the original ripple pattern and the running stitch length value will be ignored.",
+   "type": "boolean",
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "default": false,
+   "sort_index": 3
+  },
+  {
+   "name": "running_stitch_length_mm",
+   "label": "Running stitch length",
+   "tooltip": "Length of stitches. Stitches can be shorter according to the stitch tolerance setting.\nIt is possible to create stitch length patterns by adding multiple values separately.",
+   "unit": "mm",
+   "type": "string",
+   "select_items": [
+    [
+     "stroke_method",
+     "running_stitch"
+    ],
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "default": "2.5",
+   "sort_index": 4
+  },
+  {
+   "name": "running_stitch_tolerance_mm",
+   "label": "Stitch tolerance",
+   "tooltip": "All stitches must be within this distance from the path.  A lower tolerance means stitches will be closer together.  A higher tolerance means sharp corners may be rounded.",
+   "unit": "mm",
+   "type": "float",
+   "select_items": [
+    [
+     "stroke_method",
+     "running_stitch"
+    ],
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "default": 0.2,
+   "sort_index": 4
+  },
+  {
+   "name": "enable_random_stitch_length",
+   "label": "Randomize stitch length",
+   "tooltip": "Randomize stitch length and phase instead of dividing evenly or staggering. This is recommended for closely-spaced curved fills to avoid Moiré artefacts.",
+   "type": "boolean",
+   "select_items": [
+    [
+     "stroke_method",
+     "running_stitch"
+    ],
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "enables": [
+    "random_stitch_length_jitter_percent"
+   ],
+   "default": false,
+   "sort_index": 5
+  },
+  {
+   "name": "max_stitch_length_mm",
+   "label": "Max stitch length",
+   "tooltip": "Split stitches longer than this.",
+   "unit": "mm",
+   "type": "float",
+   "select_items": [
+    [
+     "stroke_method",
+     "manual_stitch"
+    ]
+   ],
+   "sort_index": 5
+  },
+  {
+   "name": "random_stitch_length_jitter_percent",
+   "label": "Random stitch length jitter",
+   "tooltip": "Amount to vary the length of each stitch by when randomizing.",
+   "unit": "± %",
+   "type": "float",
+   "select_items": [
+    [
+     "stroke_method",
+     "running_stitch"
+    ],
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "default": 10,
+   "sort_index": 6
+  },
+  {
+   "name": "zigzag_spacing_mm",
+   "label": "Zig-zag spacing (peak-to-peak)",
+   "tooltip": "Length of stitches in zig-zag mode.",
+   "unit": "mm",
+   "type": "string",
+   "default": "0.4",
+   "select_items": [
+    [
+     "stroke_method",
+     "zigzag_stitch"
+    ]
+   ],
+   "sort_index": 6
+  },
+  {
+   "name": "stroke_pull_compensation_mm",
+   "label": "Pull compensation",
+   "tooltip": "Zigzag stitches pull the fabric together, resulting in a column narrower than you draw in Inkscape. This widens the zigzag line width.",
+   "unit": "mm (each side)",
+   "type": "float",
+   "default": 0,
+   "select_items": [
+    [
+     "stroke_method",
+     "zigzag_stitch"
+    ]
+   ],
+   "sort_index": 6
+  },
+  {
+   "name": "zigzag_angle",
+   "label": "Zig-zag angle",
+   "tooltip": "Rotate zig-zag direction by this angle (degrees). Creates spoke/radial effects on curves.",
+   "unit": "°",
+   "type": "float",
+   "default": 0,
+   "select_items": [
+    [
+     "stroke_method",
+     "zigzag_stitch"
+    ]
+   ],
+   "sort_index": 7
+  },
+  {
+   "name": "line_count",
+   "label": "Number of lines",
+   "tooltip": "Number of lines from start to finish",
+   "type": "int",
+   "default": 10,
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 7
+  },
+  {
+   "name": "min_line_dist_mm",
+   "label": "Minimum line distance",
+   "tooltip": "Overrides the number of lines setting.",
+   "unit": "mm",
+   "type": "float",
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 8
+  },
+  {
+   "name": "satin_guide_pattern_position",
+   "label": "Pattern position",
+   "tooltip": "Pattern position for satin guided ripples.",
+   "type": "combo",
+   "options": [
+    {
+     "id": "default",
+     "name": "Line count / Minimum line distance",
+     "hidden": false
+    },
+    {
+     "id": "render_at_rungs",
+     "name": "Render at rungs",
+     "hidden": false
+    },
+    {
+     "id": "adaptive",
+     "name": "Adaptive + minimum line distance",
+     "hidden": false
+    }
+   ],
+   "default": "default",
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 9
+  },
+  {
+   "name": "staggers",
+   "label": "Stagger lines this many times before repeating",
+   "tooltip": "Length of the cycle by which successive stitch lines are staggered. Fractional values are allowed and can have less visible diagonals than integer values. A value of 0 (default) disables staggering and instead stitches evenly.For linear ripples only.",
+   "type": "int",
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "default": 0,
+   "sort_index": 15
+  },
+  {
+   "name": "skip_start",
+   "label": "Skip first lines",
+   "tooltip": "Skip this number of lines at the beginning.",
+   "type": "int",
+   "default": 0,
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 16
+  },
+  {
+   "name": "skip_end",
+   "label": "Skip last lines",
+   "tooltip": "Skip this number of lines at the end",
+   "type": "int",
+   "default": 0,
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 17
+  },
+  {
+   "name": "flip_copies",
+   "label": "Flip every second line",
+   "tooltip": "Linear ripple: wether to flip the pattern every second line or not.",
+   "type": "boolean",
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "default": true,
+   "sort_index": 18
+  },
+  {
+   "name": "exponent",
+   "label": "Line distance exponent",
+   "tooltip": "Increase density towards one side.",
+   "type": "float",
+   "default": 1,
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 19
+  },
+  {
+   "name": "flip_exponent",
+   "label": "Flip exponent",
+   "tooltip": "Reverse exponent effect.",
+   "type": "boolean",
+   "default": false,
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 20
+  },
+  {
+   "name": "reverse",
+   "label": "Reverse",
+   "tooltip": "Flip start and end point",
+   "type": "boolean",
+   "default": false,
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 21
+  },
+  {
+   "name": "reverse_rails",
+   "label": "Reverse rails",
+   "tooltip": "Reverse satin ripple rails. Default: automatically detect and fix a reversed rail.",
+   "type": "combo",
+   "options": [
+    {
+     "id": "automatic",
+     "name": "Automatic",
+     "hidden": false
+    },
+    {
+     "id": "none",
+     "name": "Don't reverse",
+     "hidden": false
+    },
+    {
+     "id": "first",
+     "name": "Reverse first rail",
+     "hidden": false
+    },
+    {
+     "id": "second",
+     "name": "Reverse second rail",
+     "hidden": false
+    },
+    {
+     "id": "both",
+     "name": "Reverse both rails",
+     "hidden": false
+    }
+   ],
+   "default": "automatic",
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 22
+  },
+  {
+   "name": "swap_satin_rails",
+   "label": "Swap rails",
+   "tooltip": "Swaps the first and second rails of a satin ripple, affecting which side the thread finished on as well as any sided properties",
+   "type": "boolean",
+   "default": "false",
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 23
+  },
+  {
+   "name": "grid_size_mm",
+   "label": "Grid size",
+   "tooltip": "Render as grid. Use with care and watch your stitch density.",
+   "type": "float",
+   "default": 0,
+   "unit": "mm",
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 24
+  },
+  {
+   "name": "grid_first",
+   "label": "Stitch grid first",
+   "tooltip": "Reverse the stitch paths, so that the grid will be stitched first",
+   "type": "boolean",
+   "default": false,
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 25
+  },
+  {
+   "name": "scale_axis",
+   "label": "Scale axis",
+   "tooltip": "Scale axis for satin guided ripple stitches.",
+   "type": "dropdown",
+   "default": 0,
+   "options": [
+    "X Y",
+    "X",
+    "Y",
+    "None"
+   ],
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 25
+  },
+  {
+   "name": "scale_start",
+   "label": "Starting scale",
+   "tooltip": "How big the first copy of the line should be, in percent. Used only for ripple stitch with a guide line.",
+   "type": "float",
+   "unit": "%",
+   "default": 100,
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 26
+  },
+  {
+   "name": "scale_end",
+   "label": "Ending scale",
+   "tooltip": "How big the last copy of the line should be, in percent. Used only for ripple stitch with a guide line.",
+   "type": "float",
+   "unit": "%",
+   "default": 0.0,
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 27
+  },
+  {
+   "name": "rotate_ripples",
+   "label": "Rotate",
+   "tooltip": "Rotate satin guided ripple stitches",
+   "type": "boolean",
+   "default": true,
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 30
+  },
+  {
+   "name": "join_style",
+   "label": "Join style",
+   "tooltip": "Join style for non circular ripples.",
+   "type": "dropdown",
+   "default": 0,
+   "options": [
+    "flat",
+    "point"
+   ],
+   "select_items": [
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "sort_index": 31
+  },
+  {
+   "name": "random_seed",
+   "label": "Random seed",
+   "tooltip": "Use a specific seed for randomized attributes. Uses the element ID if empty.",
+   "select_items": [
+    [
+     "stroke_method",
+     "running_stitch"
+    ],
+    [
+     "stroke_method",
+     "ripple_stitch"
+    ]
+   ],
+   "type": "random_seed",
+   "default": "",
+   "sort_index": 100
+  }
+ ],
+ "satin": [
+  {
+   "name": "satin_column",
+   "label": "Custom satin column",
+   "type": "toggle"
+  },
+  {
+   "name": "satin_method",
+   "label": "Method",
+   "type": "combo",
+   "default": 0,
+   "options": [
+    {
+     "id": "satin_column",
+     "name": "Satin Column",
+     "hidden": false
+    },
+    {
+     "id": "e_stitch",
+     "name": "\"E\" Stitch",
+     "hidden": false
+    },
+    {
+     "id": "s_stitch",
+     "name": "\"S\" Stitch",
+     "hidden": false
+    },
+    {
+     "id": "zigzag",
+     "name": "Zig-zag",
+     "hidden": false
+    }
+   ],
+   "sort_index": 0
+  },
+  {
+   "name": "contour_underlay",
+   "label": "Contour underlay",
+   "type": "toggle",
+   "group": "Contour Underlay"
+  },
+  {
+   "name": "contour_underlay_stitch_length_mm",
+   "label": "Stitch length",
+   "unit": "mm",
+   "group": "Contour Underlay",
+   "type": "float",
+   "default": 3
+  },
+  {
+   "name": "contour_underlay_stitch_tolerance_mm",
+   "label": "Stitch tolerance",
+   "tooltip": "All stitches must be within this distance from the path. A lower tolerance means stitches will be closer together. A higher tolerance means sharp corners may be rounded. ",
+   "unit": "mm",
+   "group": "Contour Underlay",
+   "type": "float",
+   "default": 0.2
+  },
+  {
+   "name": "center_walk_underlay",
+   "label": "Center-walk underlay",
+   "type": "toggle",
+   "group": "Center-Walk Underlay"
+  },
+  {
+   "name": "center_walk_underlay_stitch_length_mm",
+   "label": "Stitch length",
+   "unit": "mm",
+   "group": "Center-Walk Underlay",
+   "type": "float",
+   "default": 3
+  },
+  {
+   "name": "center_walk_underlay_stitch_tolerance_mm",
+   "label": "Stitch tolerance",
+   "tooltip": "All stitches must be within this distance from the path. A lower tolerance means stitches will be closer together. A higher tolerance means sharp corners may be rounded. Defaults to stitch length.",
+   "unit": "mm",
+   "group": "Center-Walk Underlay",
+   "type": "float",
+   "default": 0.2
+  },
+  {
+   "name": "zigzag_underlay",
+   "label": "Zig-zag underlay",
+   "type": "toggle",
+   "group": "Zig-zag Underlay"
+  },
+  {
+   "name": "zigzag_underlay_spacing_mm",
+   "label": "Zig-Zag spacing (peak-to-peak)",
+   "tooltip": "Distance between peaks of the zig-zags.",
+   "unit": "mm",
+   "group": "Zig-zag Underlay",
+   "type": "float",
+   "default": 3
+  },
+  {
+   "name": "zigzag_underlay_inset_mm",
+   "label": "Inset amount (fixed)",
+   "tooltip": "default: half of contour underlay inset",
+   "unit": "mm (each side)",
+   "group": "Zig-zag Underlay",
+   "type": "float",
+   "default": ""
+  },
+  {
+   "name": "zigzag_underlay_inset_percent",
+   "label": "Inset amount (proportional)",
+   "tooltip": "default: half of contour underlay inset",
+   "unit": "% (each side)",
+   "group": "Zig-zag Underlay",
+   "type": "float",
+   "default": ""
+  },
+  {
+   "name": "zigzag_underlay_max_stitch_length_mm",
+   "label": "Maximum stitch length",
+   "tooltip": "Split stitch if distance of maximum stitch length is exceeded",
+   "unit": "mm",
+   "group": "Zig-zag Underlay",
+   "type": "float",
+   "default": ""
+  },
+  {
+   "name": "contour_underlay_inset_mm",
+   "label": "Inset distance (fixed)",
+   "tooltip": "Shrink the outline by a fixed length, to prevent the underlay from showing around the outside of the satin column.",
+   "group": "Contour Underlay",
+   "unit": "mm (each side)",
+   "type": "float",
+   "default": 0.4,
+   "sort_index": 2
+  },
+  {
+   "name": "center_walk_underlay_repeats",
+   "label": "Repeats",
+   "tooltip": "For an odd number of repeats, this will reverse the direction the satin column is stitched, causing stitching to both begin and end at the start point.",
+   "group": "Center-Walk Underlay",
+   "type": "int",
+   "default": 2,
+   "sort_index": 2
+  },
+  {
+   "name": "short_stitch_inset",
+   "label": "Short stitch inset",
+   "tooltip": "Stitches in areas with high density will be inset by this amount.Two values separated by a space define inset levels if there are multiple consecutive short stitches.",
+   "type": "float",
+   "unit": "%",
+   "default": 15,
+   "sort_index": 3
+  },
+  {
+   "name": "contour_underlay_inset_percent",
+   "label": "Inset distance (proportional)",
+   "tooltip": "Shrink the outline by a proportion of the column width, to prevent the underlay from showing around the outside of the satin column.",
+   "group": "Contour Underlay",
+   "unit": "% (each side)",
+   "type": "float",
+   "default": 0,
+   "sort_index": 3
+  },
+  {
+   "name": "center_walk_underlay_position",
+   "label": "Position",
+   "tooltip": "Position of underlay from between the rails. 0% is along the first rail, 50% is centered, 100% is along the second rail.",
+   "group": "Center-Walk Underlay",
+   "type": "float",
+   "unit": "%",
+   "default": 50,
+   "sort_index": 3
+  },
+  {
+   "name": "short_stitch_distance_mm",
+   "label": "Short stitch distance",
+   "tooltip": "Inset stitches if the distance between stitches is smaller than this.",
+   "type": "float",
+   "unit": "mm",
+   "default": 0.25,
+   "sort_index": 4
+  },
+  {
+   "name": "zigzag_spacing_mm",
+   "label": "Zig-zag spacing (peak-to-peak)",
+   "tooltip": "Peak-to-peak distance between zig-zags. This is double the mm/stitch measurement used by most mechanical machines.",
+   "unit": "mm/cycle",
+   "type": "float",
+   "default": 0.4,
+   "sort_index": 5
+  },
+  {
+   "name": "pull_compensation_percent",
+   "label": "Pull compensation percentage",
+   "tooltip": "Additional pull compensation which varies as a percentage of stitch width. Two values separated by a space may be used for an asymmetric effect.",
+   "unit": "% (each side)",
+   "type": "float",
+   "default": 0,
+   "sort_index": 6
+  },
+  {
+   "name": "pull_compensation_mm",
+   "label": "Pull compensation",
+   "tooltip": "Satin stitches pull the fabric together, resulting in a column narrower than you draw in Inkscape. This setting expands each pair of needle penetrations outward from the center of the satin column by a fixed length. Two values separated by a space may be used for an asymmetric effect.",
+   "unit": "mm (each side)",
+   "type": "float",
+   "default": 0,
+   "sort_index": 7
+  },
+  {
+   "name": "push_compensation_mm",
+   "label": "Push compensation",
+   "tooltip": "Shrinks the column at start and/or end.",
+   "unit": "mm (each side)",
+   "type": "float",
+   "default": 0,
+   "sort_index": 8
+  },
+  {
+   "name": "reverse_rails",
+   "label": "Reverse rails",
+   "tooltip": "This may help if your satin renders very strangely.  Default: automatically detect and fix a reversed rail.",
+   "type": "combo",
+   "options": [
+    {
+     "id": "automatic",
+     "name": "Automatic",
+     "hidden": false
+    },
+    {
+     "id": "none",
+     "name": "Don't reverse",
+     "hidden": false
+    },
+    {
+     "id": "first",
+     "name": "Reverse first rail",
+     "hidden": false
+    },
+    {
+     "id": "second",
+     "name": "Reverse second rail",
+     "hidden": false
+    },
+    {
+     "id": "both",
+     "name": "Reverse both rails",
+     "hidden": false
+    }
+   ],
+   "default": "automatic",
+   "sort_index": 10
+  },
+  {
+   "name": "swap_satin_rails",
+   "label": "Swap rails",
+   "tooltip": "Swaps the first and second rails of the satin column, affecting which side the thread finished on as well as any sided properties",
+   "type": "boolean",
+   "default": "false",
+   "sort_index": 11
+  },
+  {
+   "name": "running_stitch_length_mm",
+   "label": "Running stitch length",
+   "tooltip": "Length of stitches for start and end point connections.",
+   "unit": "mm",
+   "type": "float",
+   "default": 2.5,
+   "sort_index": 20
+  },
+  {
+   "name": "running_stitch_tolerance_mm",
+   "label": "Running stitch tolerance",
+   "tooltip": "Determines how hard Ink/Stitch tries to avoid stitching outside the shape.Lower numbers are less likely to stitch outside the shape but require more stitches.",
+   "unit": "mm",
+   "type": "float",
+   "default": 0.1,
+   "sort_index": 21
+  },
+  {
+   "name": "running_stitch_position",
+   "label": "Running Stitch Position",
+   "tooltip": "Position of running stitches between the rails. 0% is along the first rail, 50% is centered, 100% is along the second rail.",
+   "type": "float",
+   "unit": "%",
+   "default": 50,
+   "sort_index": 22
+  },
+  {
+   "name": "start_at_nearest_point",
+   "label": "Start at nearest point",
+   "tooltip": "Start at nearest point to previous element. A start position command will overwrite this setting.",
+   "default": true,
+   "type": "boolean",
+   "sort_index": 23
+  },
+  {
+   "name": "end_at_nearest_point",
+   "label": "End at nearest point",
+   "tooltip": "End at nearest point to the next element. An end position command will overwrite this setting.",
+   "default": true,
+   "type": "boolean",
+   "sort_index": 24
+  },
+  {
+   "name": "random_width_increase_percent",
+   "label": "Random percentage of satin width increase",
+   "tooltip": "lengthen stitch across rails at most this percent. Two values separated by a space may be used for an asymmetric effect.",
+   "default": 0,
+   "type": "float",
+   "unit": "% (each side)",
+   "sort_index": 90
+  },
+  {
+   "name": "random_width_decrease_percent",
+   "label": "Random percentage of satin width decrease",
+   "tooltip": "shorten stitch across rails at most this percent. Two values separated by a space may be used for an asymmetric effect.",
+   "default": 0,
+   "type": "float",
+   "unit": "% (each side)",
+   "sort_index": 91
+  },
+  {
+   "name": "random_zigzag_spacing_percent",
+   "label": "Random zig-zag spacing percentage",
+   "tooltip": "Amount of random jitter added to zigzag spacing.",
+   "default": 0,
+   "type": "float",
+   "unit": "± %",
+   "sort_index": 92
+  },
+  {
+   "name": "split_method",
+   "label": "Split Method",
+   "type": "combo",
+   "tooltip": "Display needle penetration points in simulator to see the effect of each split method.",
+   "default": 0,
+   "options": [
+    {
+     "id": "default",
+     "name": "Default",
+     "hidden": false
+    },
+    {
+     "id": "simple",
+     "name": "Simple",
+     "hidden": false
+    },
+    {
+     "id": "staggered",
+     "name": "Staggered",
+     "hidden": false
+    }
+   ],
+   "sort_index": 93
+  },
+  {
+   "name": "max_stitch_length_mm",
+   "label": "Maximum stitch length",
+   "tooltip": "Maximum stitch length for split stitches.",
+   "type": "float",
+   "unit": "mm",
+   "sort_index": 94
+  },
+  {
+   "name": "random_split_jitter_percent",
+   "label": "Random jitter for split stitches",
+   "tooltip": "Randomizes split stitch length if random phase is enabled, stitch position if disabled.",
+   "select_items": [
+    [
+     "split_method",
+     "default"
+    ]
+   ],
+   "default": 0,
+   "type": "float",
+   "unit": "± %",
+   "sort_index": 95
+  },
+  {
+   "name": "random_split_phase",
+   "label": "Random phase for split stitches",
+   "tooltip": "Controls whether split stitches are centered or with a random phase (which may increase stitch count).",
+   "select_items": [
+    [
+     "split_method",
+     "default"
+    ]
+   ],
+   "default": false,
+   "type": "boolean",
+   "sort_index": 96
+  },
+  {
+   "name": "min_random_split_length_mm",
+   "label": "Minimum length for random-phase split",
+   "tooltip": "Defaults to maximum stitch length. Smaller values allow for a transition between single-stitch and split-stitch.",
+   "select_items": [
+    [
+     "split_method",
+     "default"
+    ]
+   ],
+   "default": "",
+   "type": "float",
+   "unit": "mm",
+   "sort_index": 97
+  },
+  {
+   "name": "split_staggers",
+   "label": "Stagger split stitches this many times before repeating",
+   "tooltip": "Length of the cycle by which successive stitch rows are staggered. Fractional values are allowed and can have less visible diagonals than integer values.",
+   "select_items": [
+    [
+     "split_method",
+     "staggered"
+    ]
+   ],
+   "default": 4,
+   "type": "float",
+   "sort_index": 98
+  },
+  {
+   "name": "random_seed",
+   "label": "Random seed",
+   "tooltip": "Use a specific seed for randomized attributes. Uses the element ID if empty.",
+   "type": "random_seed",
+   "default": "",
+   "sort_index": 100
+  }
+ ]
+}

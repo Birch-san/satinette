@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkstitch="http://inkstitch.org/namespace" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="800" height="800"><metadata><inkstitch:min_stitch_len_mm>0</inkstitch:min_stitch_len_mm><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<g transform="translate(10.123456789,20)"><path id="src" d="M 0,0 L 50,0 50,50 Z" transform="rotate(10.123456789)" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/></g>
+<g transform="scale(1.23456789)"><use xlink:href="#src" x="100.123456789" y="50" transform="rotate(20.123456789)" id="c1"/></g>
+<g id="grp" transform="translate(300,0)"><path id="g1" d="M 0,0 L 40,0 40,40" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/><circle id="g2" cx="100" cy="20" r="15" transform="translate(3.14159265358979,0)" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/></g>
+<use xlink:href="#grp" x="0" y="200.123456789" id="c2" transform="matrix(0.9876543,0.1234567,-0.1234567,0.9876543,11.1111111,22.2222222)"/>
+<use xlink:href="#c2" y="150" id="c3"/>
+<use xlink:href="#src" x="500" y="500" id="c4" inkstitch:clone="false"/>
+<use xlink:href="#src" x="600" y="600" id="c5" style="display:none"/>
+<g id="grp2"><use xlink:href="#g1" x="20" y="500" id="c6"/></g>
+<use xlink:href="#grp2" x="100.5" id="c7" transform="scale(1.1)"/>
+</svg>

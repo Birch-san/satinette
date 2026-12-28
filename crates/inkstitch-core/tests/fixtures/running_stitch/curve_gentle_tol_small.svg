@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkstitch="http://inkstitch.org/namespace" width="200" height="200">
+  <metadata><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+  <path id="path_curve_gentle_tol_small" style="fill:none;stroke:#000000;stroke-width:1" inkstitch:running_stitch_length_mm="4" inkstitch:running_stitch_tolerance_mm="0.05" d="M 20,100 C 60,20 140,20 180,100"/>
+</svg>

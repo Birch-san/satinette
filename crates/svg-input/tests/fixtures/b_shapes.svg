@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkstitch="http://inkstitch.org/namespace" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="800" height="800"><metadata><inkstitch:min_stitch_len_mm>0</inkstitch:min_stitch_len_mm><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<rect x="10" y="20" width="100" height="50" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect x="10mm" y="2cm" width="1in" height="50pt" rx="10" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect x="210" y="20" width="100" height="50" ry="15" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect x="310" y="20" width="100" height="50" rx="80" ry="5" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<circle cx="100.5" cy="200.25" r="37.123" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<ellipse cx="300" cy="200" rx="60" ry="25.5" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<ellipse cx="300" cy="200" rx="60" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<line x1="10" y1="300" x2="100" y2="350" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<polyline points="10,400 50,420 90,400 130,450" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<polygon points="210,400 250,420 290,400 330,450" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path d="M 400,400 A 50,30 30 0 1 480,430 A 50,30 30 1 0 520,480 a 20,20 0 1 1 30,30 a 5,5 0 0 0 100,0 l 10,10" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path d="M 10,500 L 50,500 S 90,540 100,500 Q 120,460 140,500 T 180,500 S 200,540 220,500 C 230,480 250,480 260,500 T 300,500" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path d="M 10,600 a 30,30 0 0 1 60,0 s 20,30 40,0 h 20 v 20 H 10 V 610 z m 200,0 l 30,0 0,30 z l 5,50" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path d="M 400,600 q 20,-40 40,0 t 40,0 l 10,0 t 20,20" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path d="M 500,100 L 600,100 L 600,200 L 500.0000001,100" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path d="M 500,300 L 600,300 L 600,400 L 500.01,300" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path d="M 700,300 C 700,300 750,300 750,300 C 760,310 750,350 700.0000001,300" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+</svg>

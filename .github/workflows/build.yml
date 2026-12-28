@@ -1,0 +1,76 @@
+# Builds the apps people can download, and tests them.
+#
+# - Push a tag such as v0.1.0: builds everything and prepares a *draft* release with the files. Check it, then publish it.
+# - "Run workflow" on the Actions page: builds the same files, as artifacts of the run.
+# - Pull requests: the same, to see that nothing broke.
+name: Build
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable && rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - run: tools/fetch-geos.sh
+      - run: cargo test --locked --workspace
+      - run: tools/make-macos-app.sh --universal --zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: dist/*.zip
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      # no Visual C++ runtime to install first
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable
+      - run: tools/fetch-geos.sh
+      - run: cargo test --release --locked -p emb-formats -p svg-input
+      - run: cargo build --release --locked -p satinette -p stitchctl
+      - name: Stitch an example
+        run: target/release/stitchctl convert docs/examples/sampler.svg -o sampler.pes && test -s sampler.pes
+      - name: Package
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          name="satinette-$version-windows-x64"
+          mkdir -p "dist/$name"
+          cp target/release/satinette.exe "dist/$name/Satinette.exe"
+          cp LICENSE "dist/$name/LICENSE.txt"
+          cp CREDITS.md "dist/$name/"
+          python tools/third-party-licenses.py "dist/$name/THIRD-PARTY-LICENSES.txt" x86_64-pc-windows-msvc
+          cd dist && 7z a "$name.zip" "$name"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: dist/*.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - run: cd files && sha256sum *.zip > SHA256SUMS.txt
+      - run: gh release create "$GITHUB_REF_NAME" files/* --draft --title "$GITHUB_REF_NAME" --notes-file docs/release-notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

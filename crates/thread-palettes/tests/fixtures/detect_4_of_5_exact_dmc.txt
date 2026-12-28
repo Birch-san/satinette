@@ -1,0 +1,6 @@
+# thread-palette: (absent)
+"$","0","#ff5b00","Melon Dark Medium","Anchor","330","None","None"
+"$","1","#5e381b","Fudge","Anchor","380","None","None"
+"$","2","#ff8cbf","Carnation Medium Light","Anchor","26","None","None"
+"$","3","#ff555b","Blush Dark","Anchor","35","None","None"
+"$","4","#010203","Black","Anchor","403","None","None"

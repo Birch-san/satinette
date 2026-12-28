@@ -1,0 +1,6 @@
+/target
+.DS_Store
+*.jef.tmp
+/vendor/geos-src/source
+/dist
+/CLAUDE.local.md

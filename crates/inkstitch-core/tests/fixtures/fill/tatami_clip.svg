@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkstitch="http://inkstitch.org/namespace" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="400">
+<metadata><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<defs><clipPath id="c1"><path d="M 60,0 L 200,60 L 120,200 L 0,150 Z"/></clipPath></defs>
+<path id="p1" d="M 40,40 H 180 V 160 H 40 Z M 90,80 V 120 H 130 V 80 Z" style="fill:#ff0000;stroke:none" clip-path="url(#c1)"/>
+</svg>

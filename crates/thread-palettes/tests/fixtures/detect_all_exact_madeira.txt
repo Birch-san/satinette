@@ -1,0 +1,13 @@
+# thread-palette: (absent)
+"$","0","#e9e7e7","Natural White","Madeira Rayon","1003","None","None"
+"$","1","#a67da9","Medium Pink","Madeira Rayon","1080","None","None"
+"$","2","#765b34","Earthen Tan","Madeira Rayon","1347","None","None"
+"$","3","#4b6b99","Jay Blue","Madeira Rayon","1143","None","None"
+"$","4","#e9deba","Celery","Madeira Rayon","1222","None","None"
+"$","5","#5a89aa","Caribbean Blue","Madeira Rayon","1028","None","None"
+"$","6","#a1822a","Black Eyed Susie","Madeira Rayon","1196","None","None"
+"$","7","#3f5435","Holly","Madeira Rayon","1189","None","None"
+"$","8","#994262","Burgundy","Madeira Rayon","1034","None","None"
+"$","9","#6e2b38","Wine","Madeira Rayon","1384","None","None"
+"$","10","#ccbaa4","Seashell","Madeira Rayon","1138","None","None"
+"$","11","#ba522f","Old Dark Tex Orange","Madeira Rayon","1021","None","None"

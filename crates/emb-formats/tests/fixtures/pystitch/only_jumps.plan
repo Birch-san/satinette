@@ -1,0 +1,4 @@
+# Nothing is sewn: pystitch's JEF writer has no thread to look up and fails.
+block 336699
+j 2.0 2.0
+j 50.0 2.0

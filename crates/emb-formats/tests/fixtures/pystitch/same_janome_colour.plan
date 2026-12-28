@@ -1,0 +1,25 @@
+# Neighbouring blocks whose colours map to the same Janome thread get the second closest one.
+block 000000
+j 0.0 0.0
+s 0.0 0.0
+s 9.0 0.0
+c 9.0 0.0
+block 010101
+j 0.0 9.0
+s 0.0 9.0
+s 9.0 9.0
+c 9.0 9.0
+block 010101
+j 0.0 18.0
+s 0.0 18.0
+s 9.0 18.0
+c 9.0 18.0
+block fffff0
+j 0.0 27.0
+s 0.0 27.0
+s 9.0 27.0
+c 9.0 27.0
+block ffffff
+j 0.0 36.0
+s 0.0 36.0
+s 9.0 36.0

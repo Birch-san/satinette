@@ -1,0 +1,10 @@
+# pystitch's own default: TRIM commands are not written to the JEF.
+set trims False
+block 336699
+j 0.0 0.0
+s 0.0 0.0
+s 30.0 0.0
+t 30.0 0.0
+j 60.0 10.0
+s 60.0 10.0
+s 70.0 15.0

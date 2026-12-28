@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkstitch="http://inkstitch.org/namespace" width="186mm" height="44mm" viewBox="0 0 186 44">
+<metadata><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<path id="auto_fill" d="M 14,24 C -2,13 5,2 14,9 C 23,2 30,13 14,24 Z" style="fill:#d1495b" inkstitch:fill_method="auto_fill"/>
+<path id="contour_fill" d="M 40,24 C 24,13 31,2 40,9 C 49,2 56,13 40,24 Z" style="fill:#edae49" inkstitch:fill_method="contour_fill"/>
+<path id="circular_fill" d="M 66,24 C 50,13 57,2 66,9 C 75,2 82,13 66,24 Z" style="fill:#66a182" inkstitch:fill_method="circular_fill"/>
+<path id="meander_fill" d="M 92,24 C 76,13 83,2 92,9 C 101,2 108,13 92,24 Z" style="fill:#2e4057" inkstitch:fill_method="meander_fill"/>
+<path id="cross_stitch" d="M 118,24 C 102,13 109,2 118,9 C 127,2 134,13 118,24 Z" style="fill:#c1440e" inkstitch:fill_method="cross_stitch" inkstitch:pattern_size_mm="1.8"/>
+<path id="tartan_fill" d="M 144,24 C 128,13 135,2 144,9 C 153,2 160,13 144,24 Z" style="fill:#1b4d3e" inkstitch:fill_method="tartan_fill" inkstitch:tartan="{&quot;palette&quot;: &quot;(#1b4d3e)/5.0 (#c0392b)2.0 (#1b4d3e)2.0 (#f1c40f)/1.2&quot;, &quot;rotate&quot;: 0, &quot;offset_x&quot;: 0, &quot;offset_y&quot;: 0, &quot;symmetry&quot;: true, &quot;scale&quot;: 100, &quot;min_stripe_width&quot;: 1.0, &quot;output&quot;: &quot;embroidery&quot;}"/>
+<path id="pooled_edge_fill" d="M 170,24 C 154,13 161,2 170,9 C 179,2 186,13 170,24 Z" style="fill:#a9cdea" inkstitch:fill_method="pooled_edge_fill" inkstitch:pooled_edge_color="#1f4583"/>
+<path id="satin" d="M 4,36 C 9,28 13,30 14,35 C 15,40 20,40 24,32" style="fill:none;stroke:#444a6d;stroke-width:2.4" inkstitch:satin_column="True"/>
+<path id="dashed-satin" d="M 30,36 C 35,28 39,30 40,35 C 41,40 46,40 50,32" style="fill:none;stroke:#444a6d;stroke-width:1.4" inkstitch:satin_column="True" inkstitch:satin_dashed="True"/>
+<path id="zigzag" d="M 56,36 C 61,28 65,30 66,35 C 67,40 72,40 76,32" style="fill:none;stroke:#444a6d;stroke-width:2.4" inkstitch:stroke_method="zigzag_stitch"/>
+<path id="bean" d="M 82,36 C 87,28 91,30 92,35 C 93,40 98,40 102,32" style="fill:none;stroke:#444a6d;stroke-width:0.4" inkstitch:bean_stitch_repeats="2"/>
+<path id="e-stitch" d="M 108,36 C 113,28 117,30 118,35 C 119,40 124,40 128,32" style="fill:none;stroke:#444a6d;stroke-width:2.4" inkstitch:satin_column="True" inkstitch:satin_method="e_stitch"/>
+<path id="ripple" d="M 134,36 C 139,28 143,30 144,35 C 145,40 150,40 154,32" style="fill:none;stroke:#444a6d;stroke-width:0.4" inkstitch:stroke_method="ripple_stitch"/>
+<path id="running" d="M 160,36 C 165,28 169,30 170,35 C 171,40 176,40 180,32" style="fill:none;stroke:#444a6d;stroke-width:0.4" />
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkstitch="http://inkstitch.org/namespace" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="123.456mm" height="100mm" viewBox="5 7 300.123456 250"><metadata><inkstitch:min_stitch_len_mm>0</inkstitch:min_stitch_len_mm><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<g transform="matrix(0.26458333,0.0123456789,-0.0123456789,0.26458333,12.3456789,7.654321)">
+ <g transform="translate(100.123456789)"><g transform="rotate(33.3333333, 10, 20) scale(1.23456789, 0.987654321)">
+  <path d="M 10.5,20.25 L 300.123456,40 C 310,50 320,90 200.5,100.123 Z" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+  <a transform="skewX(12.3456789) skewY(-3)"><path d="M 1,2 L 30,40 L 50,10" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/></a>
+ </g></g>
+ <path transform="scale(2.000001234)" d="M 100,100 L 150,100 150,150" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+ <path transform="translate(0.000001,0)" d="M 300,100 L 350,100 350,150" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+ <path transform="rotate(45.123456789)" d="M 300,100 L 350,100 350,150" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+ <path transform="matrix(1.000004,0,0,1,5.123456789,6.987654321)" d="M 400,100 L 450,100 450,150" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+</g>
+<svg x="10" y="10"><g transform="translate(500,500)"><path transform="translate(7,7)" d="M 0,0 L 50,0 50,50" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/></g></svg>
+<switch transform="translate(1000,0)"><path d="M 0,0 L 50,0 50,60" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/></switch>
+</svg>

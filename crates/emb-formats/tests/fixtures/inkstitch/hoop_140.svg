@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkstitch="http://inkstitch.org/namespace" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1200" height="1200" sodipodi:docname="hoop_140.svg">
+<metadata><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<defs><symbol id="inkstitch_stop_position"><title>Jump destination for Stop commands (a.k.a. "Frame Out position").</title><path d="M 0,0 h 1"/></symbol><symbol id="inkstitch_origin"><title>Origin for exported embroidery files</title><path d="M 0,0 h 1"/></symbol></defs>
+<path d="M 100,100 L 580,100 L 580,520 L 100,520 L 100,100" style="fill:none;stroke:#000000;stroke-width:1" inkstitch:stroke_method="manual_stitch"/>
+</svg>

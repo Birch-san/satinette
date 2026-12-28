@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkstitch="http://inkstitch.org/namespace" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="400">
+<metadata><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<defs><symbol id="inkstitch_starting_point"><circle r="5"/></symbol><symbol id="inkstitch_ending_point"><circle r="5"/></symbol><symbol id="inkstitch_target_point"><circle r="5"/></symbol></defs><defs><linearGradient id="g2" x1="40" y1="40" x2="180" y2="160" gradientUnits="userSpaceOnUse" ><stop offset="0" style="stop-color:#ff0000;stop-opacity:1"/><stop offset="0.5" style="stop-color:#00ff00;stop-opacity:1"/><stop offset="1" style="stop-color:#0000ff;stop-opacity:1"/></linearGradient></defs>
+<path id="p1" d="M 40,40 H 180 V 160 H 40 Z M 90,80 V 120 H 130 V 80 Z" style="fill:url(#g2);stroke:none" inkstitch:fill_method="linear_gradient_fill" inkstitch:stop_at_ending_point="True"/>
+<use xlink:href="#inkstitch_ending_point" x="175" y="120" id="cmd1"/><path id="con1" d="M 175,120 L 176,121" style="stroke:#000;fill:none" inkscape:connection-start="#cmd1" inkscape:connection-end="#p1"/>
+</svg>

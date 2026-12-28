@@ -1,0 +1,17 @@
+[package]
+name = "inkstitch-core"
+description = "Stitch generation engine: a Rust port of the Ink/Stitch embroidery algorithms"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+geos.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+# end-to-end oracle tests (SVG in, stitch CSV out); a dev-dependency cycle is fine in Cargo
+svg-input.workspace = true
+emb-formats.workspace = true

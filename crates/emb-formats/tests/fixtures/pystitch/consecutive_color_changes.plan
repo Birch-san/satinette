@@ -1,0 +1,15 @@
+# Two colour changes in a row, an empty block, a colour change before any stitch and one at the very end.
+block 000000
+c 5.0 5.0
+block ff0000
+j 10.0 10.0
+s 10.0 10.0
+s 20.0 10.0
+c 20.0 10.0
+c 20.0 10.0
+block 00ff00
+block 0000ff
+j 30.0 30.0
+s 30.0 30.0
+s 40.0 30.0
+c 40.0 30.0

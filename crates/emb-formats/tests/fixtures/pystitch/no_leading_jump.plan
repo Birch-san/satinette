@@ -1,0 +1,16 @@
+# No jump stitches in the plan at all: full_jump makes the jumps at the start,
+# after the trim, after the stop and after the colour change.
+name no jumps.svg
+block ff0000
+s 100.0 100.0
+s 110.0 104.0
+t 110.0 104.0
+s 130.0 104.0
+s 140.0 100.0
+p 140.0 100.0
+s 150.0 100.0
+s 160.0 100.0
+c 160.0 100.0
+block 0000ff
+s 100.0 150.0
+s 110.0 150.0

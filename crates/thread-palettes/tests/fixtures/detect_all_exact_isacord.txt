@@ -1,0 +1,13 @@
+# thread-palette: (absent)
+"$","0","#1e1c77","Fire Blue","Isacord Polyester","3333","None","None"
+"$","1","#fffff0","Cream","Isacord Polyester","0670","None","None"
+"$","2","#9b5baa","Frosted Orchid","Isacord Polyester","2732","None","None"
+"$","3","#ffffe6","Linen","Isacord Polyester","0970","None","None"
+"$","4","#202730","Darkest Blue","Isacord Polyester","3574","None","None"
+"$","5","#ff8c00","Fox Fire","Isacord Polyester","1305","None","None"
+"$","6","#00a0ba","Aqua Velva","Isacord Polyester","4410","None","None"
+"$","7","#8a4c34","Dirty Penny","Isacord Polyester","1322","None","None"
+"$","8","#00493f","Swamp","Isacord Polyester","5335","None","None"
+"$","9","#fffacc","Vanilla","Isacord Polyester","0660","None","None"
+"$","10","#616359","Navajo","Isacord Polyester","0128","None","None"
+"$","11","#ffebeb","Carnation","Isacord Polyester","2363","None","None"

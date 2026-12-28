@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkstitch="http://inkstitch.org/namespace" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="100mm" height="100mm" viewBox="0 0 200 200"><metadata><inkstitch:min_stitch_len_mm>0</inkstitch:min_stitch_len_mm><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<path id="w1" d="M 10,10 L 60,10" style="fill:none;stroke:#ff0000;stroke-width:3" inkstitch:stroke_method="zigzag_stitch" inkstitch:ties="3" inkstitch:zigzag_spacing_mm="2"/>
+<path id="w2" d="M 10,30 L 60,30" style="fill:none;stroke:#00ff00;stroke-width:1mm" inkstitch:stroke_method="zigzag_stitch" inkstitch:ties="3" inkstitch:zigzag_spacing_mm="2"/>
+<g transform="scale(1.5,0.5)"><path id="w3" d="M 10,100 L 60,100" style="fill:none;stroke:#0000ff;stroke-width:2.5" inkstitch:stroke_method="zigzag_stitch" inkstitch:ties="3" inkstitch:zigzag_spacing_mm="2"/></g>
+<g style="stroke-width:4px"><path id="w4" d="M 10,70 L 60,70" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="zigzag_stitch" inkstitch:ties="3" inkstitch:zigzag_spacing_mm="2"/></g>
+<path id="w5" d="M 10,90 L 60,90" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="zigzag_stitch" inkstitch:ties="3" inkstitch:zigzag_spacing_mm="2"/>
+<path id="w6" d="M 10,110 L 60,110" stroke-width="2pt" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="zigzag_stitch" inkstitch:ties="3" inkstitch:zigzag_spacing_mm="2"/>
+<g transform="rotate(30) skewX(20)"><path id="w7" d="M 100,10 L 150,10" style="fill:none;stroke:#ff0000;stroke-width:3" inkstitch:stroke_method="zigzag_stitch" inkstitch:ties="3" inkstitch:zigzag_spacing_mm="2"/></g>
+</svg>

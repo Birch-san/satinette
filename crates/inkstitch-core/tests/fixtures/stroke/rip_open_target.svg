@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:inkstitch="http://inkstitch.org/namespace" width="200" height="200">
+  <metadata><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+  <defs><symbol id="inkstitch_target_point"><circle r="5"/></symbol></defs><path id="p1" style="fill:none;stroke:#000000;stroke-width:1;" inkstitch:line_count="5" inkstitch:stroke_method="ripple_stitch"  d="M 20,60 C 40,20 60,100 80,60 S 120,20 140,60"/><g id="cg0"><path id="con0" d="M 80,150 L 83,153" style="stroke:#000;fill:none" inkscape:connection-start="#u0" inkscape:connection-end="#p1"/><use xlink:href="#inkstitch_target_point" x="80" y="150" id="u0"/></g>
+</svg>

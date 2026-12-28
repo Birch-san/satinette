@@ -1,0 +1,21 @@
+# Stops toggle the palette between colour 0 and the block's colour; with a stop position each is preceded by a jump there.
+stop_position 300.0 -40.0
+block ab76b3
+j 0.0 0.0
+s 0.0 0.0
+s 9.0 0.0
+p 9.0 0.0
+j 20.0 0.0
+s 20.0 0.0
+s 29.0 0.0
+t 29.0 0.0
+p 29.0 0.0
+j 40.0 0.0
+s 40.0 0.0
+p 40.0 0.0
+p 40.0 0.0
+c 40.0 0.0
+block efd39a
+j 0.0 20.0
+s 0.0 20.0
+p 0.0 20.0

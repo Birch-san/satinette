@@ -1,0 +1,23 @@
+[package]
+name = "satinette"
+description = "Plans machine embroidery from Affinity drawings, with a live preview of the stitches"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "satinette"
+path = "src/main.rs"
+
+[dependencies]
+inkstitch-core.workspace = true
+emb-formats.workspace = true
+svg-input.workspace = true
+affinity-bridge = { path = "../affinity-bridge" }
+serde.workspace = true
+serde_json.workspace = true
+eframe = { version = "0.38", default-features = false, features = ["wgpu", "default_fonts", "persistence", "wayland", "x11"] }
+egui = "0.38"
+rfd = "0.18"
+png = "0.17"

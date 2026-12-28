@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkstitch="http://inkstitch.org/namespace" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="400">
+<metadata><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<path id="s0" d="M 300,200 L 300,210" style="fill:none;stroke:#0000ff;stroke-width:1" inkstitch:stroke_method="running_stitch"/>
+<path id="p1" d="M 30,30 H 90 V 90 H 30 Z M 120,40 H 180 V 100 H 120 Z" style="fill:#ff0000;stroke:none" />
+<path id="s9" d="M 330,60 L 340,70" style="fill:none;stroke:#0000ff;stroke-width:1" inkstitch:stroke_method="running_stitch"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkstitch="http://inkstitch.org/namespace" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="100mm" height="100mm" viewBox="0 0 200 200"><metadata><inkstitch:min_stitch_len_mm>0</inkstitch:min_stitch_len_mm><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<defs><symbol id="inkstitch_origin"><circle r="5"/></symbol>
+<clipPath id="cp1"><rect x="40.123456789" y="20" width="80" height="60"/></clipPath>
+<clipPath id="cp2"><circle cx="100" cy="100" r="33.3333" transform="translate(5.123456789,0)"/><path d="m 150,60 h 30 v 80 h -30 z"/></clipPath>
+<clipPath id="cp3"><rect x="0" y="0" width="100" height="200"/></clipPath>
+</defs>
+<use xlink:href="#inkstitch_origin" x="0" y="0" id="u0"/>
+<path id="k1" d="M 0,50 L 200,50" clip-path="url(#cp1)" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<g transform="matrix(0.987654321,0.0123456789,-0.0123456789,0.987654321,3.3333333,2.2222222)"><path id="k2" transform="translate(1.23456789,0)" d="M 0,60 L 200,60" style="fill:none;stroke:#00ff00;clip-path:url(#cp1)" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/></g>
+<g clip-path="url(#cp2)" transform="rotate(5.123456789)"><path id="k3" d="M 0,100 L 200,100" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+  <path id="k4" d="M 0,110 L 200,110" clip-path="url(#cp3)" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/></g>
+<g><path id="m1" d="M 0,150 L 200,150" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/><path id="m2" d="M 0,160 L 200,170" style="fill:none;stroke:#000000;marker-start:url(#inkstitch-guide-line-marker)"/><path id="m3" d="M 0,170 L 200,180" style="fill:none;stroke:#000000; marker-start: url(#inkstitch-anchor-line-marker)"/></g>
+</svg>

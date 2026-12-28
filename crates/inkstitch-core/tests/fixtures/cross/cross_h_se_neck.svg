@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkstitch="http://inkstitch.org/namespace" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="400">
+<metadata><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<defs><symbol id="inkstitch_starting_point"><circle r="5"/></symbol><symbol id="inkstitch_ending_point"><circle r="5"/></symbol></defs>
+<path id="p1" d="M 30,30 H 110 V 95 H 140 V 30 H 220 V 130 H 140 V 99 H 110 V 130 H 30 Z" style="fill:#ff0000;stroke:none" inkstitch:fill_method="cross_stitch" inkstitch:cross_stitch_method="half_cross"/>
+<use xlink:href="#inkstitch_starting_point" x="200" y="60" id="cmd0"/><path id="con0" d="M 200,60 L 201,61" style="stroke:#000;fill:none" inkscape:connection-start="#cmd0" inkscape:connection-end="#p1"/>
+<use xlink:href="#inkstitch_ending_point" x="40" y="120" id="cmd1"/><path id="con1" d="M 40,120 L 41,121" style="stroke:#000;fill:none" inkscape:connection-start="#cmd1" inkscape:connection-end="#p1"/>
+</svg>

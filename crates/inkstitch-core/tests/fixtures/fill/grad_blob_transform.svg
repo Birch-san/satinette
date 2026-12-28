@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkstitch="http://inkstitch.org/namespace" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="400">
+<metadata><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(140 30 -30 140 40 60)"><stop offset="0" style="stop-color:#ff0000;stop-opacity:1"/><stop offset="0.5" style="stop-color:#00ff00;stop-opacity:1"/><stop offset="1" style="stop-color:#0000ff;stop-opacity:1"/></linearGradient></defs>
+<path id="p1" d="M 100,40 C 150,40 180,70 180,110 C 180,160 140,170 100,160 C 60,150 30,140 40,100 C 45,70 60,40 100,40 Z" style="fill:url(#g1);stroke:none" inkstitch:fill_method="linear_gradient_fill"/>
+</svg>

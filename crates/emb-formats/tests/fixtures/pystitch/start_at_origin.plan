@@ -1,0 +1,8 @@
+# The first stitch is exactly at the origin and the plan has no leading jump:
+# full_jump adds no jump because the needle is already there.
+name start at origin.svg
+origin 100.0 100.0
+block 000000
+s 100.0 100.0
+s 110.0 104.0
+s 120.0 100.0

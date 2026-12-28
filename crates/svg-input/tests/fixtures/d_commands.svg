@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkstitch="http://inkstitch.org/namespace" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="200mm" height="200mm" viewBox="0 0 400 400"><metadata><inkstitch:min_stitch_len_mm>0</inkstitch:min_stitch_len_mm><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+<defs><symbol id="inkstitch_origin"><circle r="5"/></symbol><symbol id="inkstitch_ignore_object"><circle r="5"/></symbol><symbol id="inkstitch_ignore_layer"><circle r="5"/></symbol><symbol id="inkstitch_trim-7"><circle r="5"/></symbol></defs>
+<g transform="matrix(1.23456789,0.1,-0.1,0.987654321,3.3333333,4.4444444)"><g transform="rotate(10)">
+<use xlink:href="#inkstitch_origin" x="33.3333333" y="44.4444444" transform="translate(1.23456789,2) scale(0.25)" id="u0"/>
+</g></g>
+<path id="p1" d="M 100,100 L 150,100 150,150" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="p2" d="M 200,100 L 250,100 250,150" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<g id="cg"><path id="con1" d="M 0,0 L 5,5" style="stroke:#000;fill:none" inkscape:connection-start="#u1" inkscape:connection-end="#p2"/><use xlink:href="#inkstitch_ignore_object" x="220" y="80" id="u1"/></g>
+<g inkscape:groupmode="layer" id="L1"><g><use xlink:href="#inkstitch_ignore_layer" x="5" y="5" id="u2"/></g><path id="p3" d="M 300,100 L 350,100 350,150" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/></g>
+<g id="L2"><use xlink:href="#inkstitch_ignore_layer" x="5" y="5" id="u3"/><path id="p4" d="M 300,200 L 350,200 350,250" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/></g>
+<path id="p5" d="M 100,200 L 150,200 150,250" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="con2" d="M 0,0 L 5,5" style="stroke:#000;fill:#00f" inkscape:connection-end="#p5"/>
+<path id="con3" d="M 300,300 L 350,300 350,350" style="stroke:#000;fill:none" inkscape:connector-type="polyline" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+</svg>

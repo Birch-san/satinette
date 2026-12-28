@@ -1,0 +1,9 @@
+[package]
+name = "thread-palettes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Port of Ink/Stitch's thread palette catalogue and nearest-thread matching (lib/threads)"
+
+[dependencies]
+inkstitch-core.workspace = true

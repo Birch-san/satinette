@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkstitch="http://inkstitch.org/namespace" width="200" height="200">
+  <metadata><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata>
+  <path id="path_zigzag_curve_pull" style="fill:none;stroke:#000000;stroke-width:4" inkstitch:stroke_method="zigzag_stitch" inkstitch:zigzag_spacing_mm="1" inkstitch:stroke_pull_compensation_mm="0.2 0.4" inkstitch:repeats="2" d="M 20,100 C 60,20 140,20 180,100"/>
+</svg>

@@ -1,0 +1,2 @@
+# thread-palette: (absent)
+"$","0","#28292a","Black","Madeira Rayon","1000","None","None"

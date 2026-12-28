@@ -1,0 +1,22 @@
+[package]
+name = "svg-input"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+inkstitch-core.workspace = true
+thiserror.workspace = true
+quick-xml = "0.41"
+# images under a design (guides for a pooled-edge fill); both already built for the app
+image = { version = "0.25", default-features = false, features = ["png"] }
+base64 = "0.22"
+serde_json.workspace = true
+# letter and mark categories, for lettering (already in the lock file)
+unicode-general-category = "1.1"
+
+[dev-dependencies]
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde.workspace = true
+emb-formats.workspace = true

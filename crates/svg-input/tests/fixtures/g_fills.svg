@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkstitch="http://inkstitch.org/namespace" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="2000" height="400"><metadata><inkstitch:min_stitch_len_mm>0</inkstitch:min_stitch_len_mm><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata><defs>
+<linearGradient id="sw1"><stop offset="0" style="stop-color:#123456"/></linearGradient>
+<linearGradient id="sw2"><stop offset="0" stop-color="#654321"/></linearGradient>
+<linearGradient id="sw3" xlink:href="#sw1" x1="0" x2="1"/>
+<linearGradient id="g2"><stop offset="0" style="stop-color:#aa0011"/><stop offset="1" style="stop-color:#00bb22"/></linearGradient>
+<linearGradient id="sw4"><stop offset="0" style="stop-color:rgb(1,1,1)"/></linearGradient>
+<linearGradient id="sw5"><stop offset="0" style="stop-color:rgb(50%,0%,100%)"/></linearGradient>
+<linearGradient id="sw6"><stop offset="0" style="stop-color:bogus"/></linearGradient>
+<linearGradient id="sw7"><stop offset="0"/></linearGradient>
+<linearGradient id="sw8"><stop offset="0" style="stop-color:rgb(10.5, 200, 0.5)"/></linearGradient>
+<radialGradient id="rg"><stop offset="0" style="stop-color:#aa0011"/><stop offset="1" style="stop-color:#00bb22"/></radialGradient>
+<pattern id="pat" width="4" height="4"><rect width="2" height="2" fill="#ff00ff"/></pattern>
+</defs>
+<path id="sep0" d="M 0,0 L 5,10 0,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_a" x="20" y="0" width="12" height="12" style="fill-opacity:0" inkstitch:fill_underlay="false"/>
+<path id="sep1" d="M 40,0 L 45,10 40,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_b" x="60" y="0" width="12" height="12" style="fill-opacity:0.0" inkstitch:fill_underlay="false"/>
+<path id="sep2" d="M 80,0 L 85,10 80,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_c" x="100" y="0" width="12" height="12" style="fill:None" inkstitch:fill_underlay="false"/>
+<path id="sep3" d="M 120,0 L 125,10 120,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_d" x="140" y="0" width="12" height="12" style="fill:url(#nope)" inkstitch:fill_underlay="false"/>
+<path id="sep4" d="M 160,0 L 165,10 160,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_e" x="180" y="0" width="12" height="12" style="fill:bogus" inkstitch:fill_underlay="false"/>
+<path id="sep5" d="M 200,0 L 205,10 200,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_f" x="220" y="0" width="12" height="12"  inkstitch:fill_underlay="false"/>
+<path id="sep6" d="M 240,0 L 245,10 240,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_g" x="260" y="0" width="12" height="12" fill="none" style="fill:#445566" inkstitch:fill_underlay="false"/>
+<path id="sep7" d="M 280,0 L 285,10 280,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_h" x="300" y="0" width="12" height="12" style="fill:#445566;opacity:0" inkstitch:fill_underlay="false"/>
+<path id="sep8" d="M 320,0 L 325,10 320,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_i" x="340" y="0" width="12" height="12" fill="#445566" style="fill:none" inkstitch:fill_underlay="false"/>
+<path id="sep9" d="M 360,0 L 365,10 360,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_j" x="380" y="0" width="12" height="12" style="fill:rgba(10,20,30,0)" inkstitch:fill_underlay="false"/>
+<path id="sep10" d="M 400,0 L 405,10 400,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_k" x="420" y="0" width="12" height="12" style="fill:#445566;fill-opacity: 0 " inkstitch:fill_underlay="false"/>
+<path id="sep11" d="M 440,0 L 445,10 440,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_l" x="460" y="0" width="12" height="12" fill-opacity="0" style="fill:#445566" inkstitch:fill_underlay="false"/>
+<path id="sep12" d="M 480,0 L 485,10 480,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_m" x="500" y="0" width="12" height="12" style="fill:url(#g2)" inkstitch:fill_underlay="false"/>
+<path id="sep13" d="M 520,0 L 525,10 520,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_n" x="540" y="0" width="12" height="12" style="fill:url(#rg)" inkstitch:fill_underlay="false"/>
+<path id="sep14" d="M 560,0 L 565,10 560,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_o" x="580" y="0" width="12" height="12" style="fill:url(#sw1)" inkstitch:fill_underlay="false"/>
+<path id="sep15" d="M 600,0 L 605,10 600,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_p" x="620" y="0" width="12" height="12" style="fill:currentColor" color="#778899" inkstitch:fill_underlay="false"/>
+<path id="sep16" d="M 640,0 L 645,10 640,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_q" x="660" y="0" width="12" height="12" style="fill:#445566;fill-opacity:0%" inkstitch:fill_underlay="false"/>
+<path id="sep17" d="M 680,0 L 685,10 680,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_r" x="700" y="0" width="12" height="12" style="fill:url(#sw7)" inkstitch:fill_underlay="false"/>
+<path id="sep18" d="M 720,0 L 725,10 720,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_s" x="740" y="0" width="12" height="12" style="fill:#445566;display:none" inkstitch:fill_underlay="false"/>
+<path id="sep19" d="M 760,0 L 765,10 760,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<rect id="f_t" x="780" y="0" width="12" height="12" style="fill:#445566;visibility:hidden" inkstitch:fill_underlay="false"/>
+<g fill-opacity="0"><rect id="f_grp" x="800" y="0" width="12" height="12" style="fill:#445566"/></g>
+</svg>

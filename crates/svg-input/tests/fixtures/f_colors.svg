@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkstitch="http://inkstitch.org/namespace" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="2000" height="400"><metadata><inkstitch:min_stitch_len_mm>0</inkstitch:min_stitch_len_mm><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata><defs>
+<linearGradient id="sw1"><stop offset="0" style="stop-color:#123456"/></linearGradient>
+<linearGradient id="sw2"><stop offset="0" stop-color="#654321"/></linearGradient>
+<linearGradient id="sw3" xlink:href="#sw1" x1="0" x2="1"/>
+<linearGradient id="g2"><stop offset="0" style="stop-color:#aa0011"/><stop offset="1" style="stop-color:#00bb22"/></linearGradient>
+<linearGradient id="sw4"><stop offset="0" style="stop-color:rgb(1,1,1)"/></linearGradient>
+<linearGradient id="sw5"><stop offset="0" style="stop-color:rgb(50%,0%,100%)"/></linearGradient>
+<linearGradient id="sw6"><stop offset="0" style="stop-color:bogus"/></linearGradient>
+<linearGradient id="sw7"><stop offset="0"/></linearGradient>
+<linearGradient id="sw8"><stop offset="0" style="stop-color:rgb(10.5, 200, 0.5)"/></linearGradient>
+<radialGradient id="rg"><stop offset="0" style="stop-color:#aa0011"/><stop offset="1" style="stop-color:#00bb22"/></radialGradient>
+<pattern id="pat" width="4" height="4"><rect width="2" height="2" fill="#ff00ff"/></pattern>
+</defs>
+<path id="sep0" d="M 0,0 L 5,10 0,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t0" d="M 20,0 L 25,10 20,20" fill="none" stroke="#123abc" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep1" d="M 40,0 L 45,10 40,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t1" d="M 60,0 L 65,10 60,20" fill="none" stroke="#1a2" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep2" d="M 80,0 L 85,10 80,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t2" d="M 100,0 L 105,10 100,20" fill="none" stroke="Tomato" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep3" d="M 120,0 L 125,10 120,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t3" d="M 140,0 L 145,10 140,20" fill="none" stroke="rgb(12,34,56)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep4" d="M 160,0 L 165,10 160,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t4" d="M 180,0 L 185,10 180,20" fill="none" stroke="rgb(1,1,1)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep5" d="M 200,0 L 205,10 200,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t5" d="M 220,0 L 225,10 220,20" fill="none" stroke="rgb(0,0,1)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep6" d="M 240,0 L 245,10 240,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t6" d="M 260,0 L 265,10 260,20" fill="none" stroke="rgb(100%,50%,0%)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep7" d="M 280,0 L 285,10 280,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t7" d="M 300,0 L 305,10 300,20" fill="none" stroke="rgb(12.7, 200.9, 0.5)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep8" d="M 320,0 L 325,10 320,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t8" d="M 340,0 L 345,10 340,20" fill="none" stroke="rgba(10,20,30,0.5)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep9" d="M 360,0 L 365,10 360,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t9" d="M 380,0 L 385,10 380,20" fill="none" stroke="hsl(120,100%,50%)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep10" d="M 400,0 L 405,10 400,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t10" d="M 420,0 L 425,10 420,20" fill="none" stroke="url(#sw1)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep11" d="M 440,0 L 445,10 440,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t11" d="M 460,0 L 465,10 460,20" fill="none" stroke="url(#sw2)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep12" d="M 480,0 L 485,10 480,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t12" d="M 500,0 L 505,10 500,20" fill="none" stroke="url(#sw3)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep13" d="M 520,0 L 525,10 520,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t13" d="M 540,0 L 545,10 540,20" fill="none" stroke="url(#g2)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep14" d="M 560,0 L 565,10 560,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t14" d="M 580,0 L 585,10 580,20" fill="none" stroke="url(#sw4)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep15" d="M 600,0 L 605,10 600,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t15" d="M 620,0 L 625,10 620,20" fill="none" stroke="url(#sw5)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep16" d="M 640,0 L 645,10 640,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t16" d="M 660,0 L 665,10 660,20" fill="none" stroke="url(#sw6)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep17" d="M 680,0 L 685,10 680,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t17" d="M 700,0 L 705,10 700,20" fill="none" stroke="url(#sw7)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep18" d="M 720,0 L 725,10 720,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t18" d="M 740,0 L 745,10 740,20" fill="none" stroke="url(#sw8)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep19" d="M 760,0 L 765,10 760,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t19" d="M 780,0 L 785,10 780,20" fill="none" stroke="url(#rg)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep20" d="M 800,0 L 805,10 800,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t20" d="M 820,0 L 825,10 820,20" fill="none" stroke="url(#pat)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep21" d="M 840,0 L 845,10 840,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t21" d="M 860,0 L 865,10 860,20" fill="none" stroke="url(#nope) #0a0b0c" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep22" d="M 880,0 L 885,10 880,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t22" d="M 900,0 L 905,10 900,20" fill="none" stroke="url(#nope) none" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep23" d="M 920,0 L 925,10 920,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t23" d="M 940,0 L 945,10 940,20" fill="none" stroke="currentColor" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep24" d="M 960,0 L 965,10 960,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t24" d="M 980,0 L 985,10 980,20" fill="none" stroke="context-stroke" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep25" d="M 1000,0 L 1005,10 1000,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t25" d="M 1020,0 L 1025,10 1020,20" fill="none" stroke="None" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep26" d="M 1040,0 L 1045,10 1040,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t26" d="M 1060,0 L 1065,10 1060,20" fill="none" stroke="#12345678" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep27" d="M 1080,0 L 1085,10 1080,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t27" d="M 1100,0 L 1105,10 1100,20" fill="none" stroke="#1234" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep28" d="M 1120,0 L 1125,10 1120,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t28" d="M 1140,0 L 1145,10 1140,20" fill="none" stroke="16711680" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep29" d="M 1160,0 L 1165,10 1160,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t29" d="M 1180,0 L 1185,10 1180,20" fill="none" stroke="rgb(300,-5,20)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep30" d="M 1200,0 L 1205,10 1200,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t30" d="M 1220,0 L 1225,10 1220,20" fill="none" stroke="RED" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep31" d="M 1240,0 L 1245,10 1240,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t31" d="M 1260,0 L 1265,10 1260,20" fill="none" stroke="rebeccapurple" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep32" d="M 1280,0 L 1285,10 1280,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t32" d="M 1300,0 L 1305,10 1300,20" fill="none" stroke="transparent" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep33" d="M 1320,0 L 1325,10 1320,20" style="fill:none;stroke:#010203" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t33" d="M 1340,0 L 1345,10 1340,20" fill="none" stroke="rgb(10 20 30)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="sep34" d="M 1360,0 L 1365,10 1360,20" style="fill:none;stroke:#030201" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="t34" d="M 1380,0 L 1385,10 1380,20" fill="none" stroke="#ABCDEF icc-color(x)" color="#0f0e0d" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+</svg>

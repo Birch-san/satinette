@@ -1,0 +1,20 @@
+# Local replacement for the crates.io `geos-src` crate (MIT, georust/geos),
+# pinned to the GEOS release that Ink/Stitch's bundled shapely uses, so that
+# geometry results match the reference implementation exactly.
+# The GEOS sources are not checked in: run `tools/fetch-geos.sh` once.
+[package]
+name = "geos-src"
+version = "0.2.5"
+edition = "2018"
+links = "geossrc"
+build = "build.rs"
+license = "MIT"
+description = "static library build of GEOS 3.13.1 for geos-sys"
+publish = false
+
+[lib]
+name = "geos_src"
+path = "src/lib.rs"
+
+[build-dependencies]
+cmake = "0.1.45"

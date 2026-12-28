@@ -1,0 +1,12 @@
+[package]
+name = "stitchctl"
+description = "Command-line front end: convert designs to embroidery files, dump stitch plans"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+inkstitch-core.workspace = true
+emb-formats.workspace = true
+svg-input.workspace = true
+serde_json.workspace = true

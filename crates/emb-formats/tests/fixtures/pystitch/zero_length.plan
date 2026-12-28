@@ -1,0 +1,12 @@
+# Repeated positions and sub-unit moves.
+block 00ff00
+j 10.0 10.0
+s 10.0 10.0
+s 10.0 10.0
+s 10.1 10.0
+s 10.2 10.0
+j 10.2 10.0
+s 10.2 10.0
+t 10.2 10.0
+j 10.2 10.0
+s 10.2 10.0

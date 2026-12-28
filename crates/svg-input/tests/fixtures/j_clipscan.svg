@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkstitch="http://inkstitch.org/namespace" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="400" height="400"><metadata><inkstitch:min_stitch_len_mm>0</inkstitch:min_stitch_len_mm><inkstitch:inkstitch_svg_version>4</inkstitch:inkstitch_svg_version></metadata><defs><symbol id="inkstitch_origin"><circle r="5"/></symbol><clipPath id="cp2"><circle cx="100" cy="100" r="33.3333" transform="translate(5,0)"/><path d="m 150,60 h 30 v 80 h -30 z"/></clipPath></defs><use xlink:href="#inkstitch_origin" x="0" y="0" id="u0"/><g clip-path="url(#cp2)">
+<path id="l0" d="M 0,5 L 400,5" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l1" d="M 0,15 L 400,15" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l2" d="M 0,25 L 400,25" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l3" d="M 0,35 L 400,35" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l4" d="M 0,45 L 400,45" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l5" d="M 0,55 L 400,55" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l6" d="M 0,65 L 400,65" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l7" d="M 0,75 L 400,75" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l8" d="M 0,85 L 400,85" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l9" d="M 0,95 L 400,95" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l10" d="M 0,105 L 400,105" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l11" d="M 0,115 L 400,115" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l12" d="M 0,125 L 400,125" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l13" d="M 0,135 L 400,135" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l14" d="M 0,145 L 400,145" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l15" d="M 0,155 L 400,155" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l16" d="M 0,165 L 400,165" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l17" d="M 0,175 L 400,175" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l18" d="M 0,185 L 400,185" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l19" d="M 0,195 L 400,195" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l20" d="M 0,205 L 400,205" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l21" d="M 0,215 L 400,215" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l22" d="M 0,225 L 400,225" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l23" d="M 0,235 L 400,235" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l24" d="M 0,245 L 400,245" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l25" d="M 0,255 L 400,255" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l26" d="M 0,265 L 400,265" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l27" d="M 0,275 L 400,275" style="fill:none;stroke:#ff0000" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l28" d="M 0,285 L 400,285" style="fill:none;stroke:#00ff00" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+<path id="l29" d="M 0,295 L 400,295" style="fill:none;stroke:#0000ff" inkstitch:stroke_method="manual_stitch" inkstitch:ties="3"/>
+</g></svg>
