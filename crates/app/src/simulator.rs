@@ -194,6 +194,8 @@ pub struct View {
     pub dim_unselected: bool,
     pub show_guides: bool,
     pub show_commands: bool,
+    /// Mark where the needle is (off for pictures of the app).
+    pub show_needle: bool,
     /// Drawn thread width in mm. Ink/Stitch's simulator draws 0.1 mm lines by
     /// default (setting `simulator_line_width`, 0.03–2 mm), so stitch paths stay
     /// visible; real thread is ~0.4 mm, which makes a fill look solid.
@@ -229,6 +231,7 @@ impl Default for View {
             dim_unselected: true,
             show_guides: true,
             show_commands: true,
+            show_needle: true,
             line_width_mm: LINE_WIDTH_DEFAULT_MM,
             active_handle: None,
             realistic: false,
@@ -544,7 +547,7 @@ pub fn canvas(
             painter.add(Shape::line(pts, stroke));
         }
         // needle
-        if upto < f.len() && f.len() > 0 {
+        if view.show_needle && upto < f.len() && f.len() > 0 {
             let here = if upto + 1 < f.len() { f.pos[upto] + (f.pos[upto + 1] - f.pos[upto]) * frac } else { f.pos[upto] };
             let p = to_screen(here);
             let c = if dark { Color32::WHITE } else { Color32::BLACK };

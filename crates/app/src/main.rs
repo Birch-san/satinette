@@ -1812,6 +1812,7 @@ fn main() -> eframe::Result {
         if size.is_some() && realistic {
             app.view.show_jumps = false;
             app.view.show_commands = false;
+            app.view.show_needle = false;
         }
         Ok(Box::new(app))
     }))
