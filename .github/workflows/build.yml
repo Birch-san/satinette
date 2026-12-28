@@ -3,6 +3,7 @@
 # - Push a tag such as v0.1.0: builds everything and prepares a *draft* release with the files. Check it, then publish it.
 # - "Run workflow" on the Actions page: builds the same files, as artifacts of the run.
 # - Push to a branch named build/...: the same, without leaving the command line (git push origin main:build/try).
+#   Named build/windows...: Windows only.
 # - Pull requests: the same, to see that nothing broke.
 name: Build
 on:
@@ -17,6 +18,7 @@ permissions:
 
 jobs:
   macos:
+    if: ${{ !startsWith(github.ref, 'refs/heads/build/windows') }}
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
@@ -41,11 +43,15 @@ jobs:
       - uses: actions/checkout@v7
       - run: rustup update stable
       - run: tools/fetch-geos.sh
-      - run: cargo test --release --locked -p emb-formats -p svg-input
+      - run: cargo test --release --locked --no-fail-fast -p emb-formats -p svg-input
+      # (a failed test still fails the job, but the rest is tried too)
       - run: cargo build --release --locked -p satinette -p stitchctl
+        if: ${{ !cancelled() }}
       - name: Stitch an example
+        if: ${{ !cancelled() }}
         run: target/release/stitchctl convert docs/examples/sampler.svg -o sampler.pes && test -s sampler.pes
       - name: Package
+        if: ${{ !cancelled() }}
         run: |
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
           name="satinette-$version-windows-x64"
@@ -56,6 +62,7 @@ jobs:
           python tools/third-party-licenses.py "dist/$name/THIRD-PARTY-LICENSES.txt" x86_64-pc-windows-msvc
           cd dist && 7z a "$name.zip" "$name"
       - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
         with:
           name: windows
           path: dist/*.zip

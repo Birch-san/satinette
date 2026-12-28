@@ -73,6 +73,17 @@ fn parse_pat(text: &str) -> (EmbPattern, EncoderSettings) {
     (pattern, enc)
 }
 
+/// The references were made on a Mac. Other systems' sines and cosines can differ in the last bit, and so can the CSV's
+/// full-length numbers; the machine files, in whole tenths of a millimetre, are compared byte for byte everywhere.
+fn same_but_for_last_digits(ours: &[u8], reference: &[u8]) -> bool {
+    let (o, r) = (String::from_utf8_lossy(ours), String::from_utf8_lossy(reference));
+    let (o, r): (Vec<&str>, Vec<&str>) = (o.split(['"', '\n']).collect(), r.split(['"', '\n']).collect());
+    o.len() == r.len()
+        && o.iter().zip(&r).all(|(a, b)| {
+            a == b || matches!((a.parse::<f64>(), b.parse::<f64>()), (Ok(a), Ok(b)) if (a - b).abs() <= 1e-12 * a.abs().max(b.abs()).max(1.0))
+        })
+}
+
 fn run_dir(dir: &Path) -> (usize, Vec<String>) {
     let mut failures = Vec::new();
     let mut pats: Vec<_> = std::fs::read_dir(dir)
@@ -100,7 +111,7 @@ fn run_dir(dir: &Path) -> (usize, Vec<String>) {
         };
         let ours = csv::write(&encoded);
         let reference = ref_csv.unwrap();
-        if ours != reference {
+        if ours != reference && (cfg!(target_os = "macos") || !same_but_for_last_digits(&ours, &reference)) {
             let (o, r) = (String::from_utf8_lossy(&ours), String::from_utf8_lossy(&reference));
             let line = o.lines().zip(r.lines()).position(|(a, b)| a != b).unwrap_or(o.lines().count().min(r.lines().count()));
             failures.push(format!(
