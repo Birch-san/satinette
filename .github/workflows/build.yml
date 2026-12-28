@@ -2,11 +2,13 @@
 #
 # - Push a tag such as v0.1.0: builds everything and prepares a *draft* release with the files. Check it, then publish it.
 # - "Run workflow" on the Actions page: builds the same files, as artifacts of the run.
+# - Push to a branch named build/...: the same, without leaving the command line (git push origin main:build/try).
 # - Pull requests: the same, to see that nothing broke.
 name: Build
 on:
   push:
     tags: ["v*"]
+    branches: ["build/**"]
   pull_request:
   workflow_dispatch:
 
