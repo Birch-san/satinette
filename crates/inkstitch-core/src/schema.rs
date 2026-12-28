@@ -479,8 +479,8 @@ fn add_satin_edge(fill: &mut Vec<ParamDef>) {
         ),
         def(
             crate::prepare::SATIN_EDGE_ON_STROKE,
-            "Edge where the stroke is drawn",
-            "Put the satin exactly where the stroke is drawn: centred on the outline, or outside or inside it as the stroke is aligned. Off: just inside the outline, so the shape never grows. Needs a stroke",
+            "Edge centred on the outline",
+            "Put the satin where a stroke of its width would be: half outside the outline, half inside. (If the shape has a stroke aligned outside or inside, the satin lies there instead.) Off: just inside the outline, so the shape never grows",
             None,
             ParamKind::Boolean,
             "False",

@@ -256,7 +256,7 @@ fn fill_report(obj: &SourceObject, el: &Element, images: &[crate::design::Raster
             if e.outside <= 0.0 {
                 "just inside the outline".to_string()
             } else {
-                format!("where the stroke is drawn, reaching {:.2} mm outside the outline", e.outside / px)
+                format!("where a stroke would be, reaching {:.2} mm outside the outline", e.outside / px)
             },
             if e.two_tone { "the fill's two threads".to_string() } else { e.color.hex() },
             if e.long_and_short { "alternate long and short (long and short stitch), between" } else { "stop anywhere from" },

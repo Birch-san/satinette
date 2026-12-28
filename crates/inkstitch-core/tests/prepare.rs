@@ -476,7 +476,7 @@ fn satin_edge_blends_into_the_fill() {
     );
 }
 
-/// "Edge where the stroke is drawn": the satin edge lies on the stroke, however it is aligned,
+/// "Edge centred on the outline": the satin edge lies where the stroke is drawn, however it is aligned,
 /// with its inner ends still feathered towards the fill, and the fill still ends under them.
 #[test]
 fn satin_edge_where_the_stroke_is_drawn() {
@@ -510,6 +510,83 @@ fn satin_edge_where_the_stroke_is_drawn() {
         assert!(short * 20 < satin.len(), "{alignment:?} {on}: {short} of {} ends stop short outside", satin.len());
         let inner = satin.iter().filter(|&&r| r < outer - 1.15 && r > outer - 1.85).count();
         assert!(inner * 5 > satin.len(), "{alignment:?} {on}: the inner ends do not vary");
+    }
+}
+
+/// The centred satin edge of a fill with no stroke, only an edge width, reaches exactly as far as
+/// a satin stroke of that width drawn on the same outline, round the corners too.
+#[test]
+fn satin_edge_centred_matches_a_real_stroke() {
+    let px = inkstitch_core::PIXELS_PER_MM;
+    let paw = "M 60,122 C 56,90 124,86 132,108 C 136,122 126,131 116,131 L 76,131 C 66,131 60,128 60,122 Z";
+    for (d_attr, join) in [(paw, "round"), (paw, "miter"), ("M 60,60 L 160,60 L 160,130 L 60,130 Z", "round"), ("M 60,60 L 160,60 L 160,130 L 60,130 Z", "miter")] {
+        let outer = |style: &str, attrs: &str| {
+            let svg = format!(
+                r##"<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkstitch="http://inkstitch.org/namespace" width="100mm" height="100mm" viewBox="0 0 377.95 377.95">
+<path d="{d_attr}" style="{style};stroke-linejoin:{join}" {attrs}/>
+</svg>"##
+            );
+            let mut d = svg_input::load_svg(&svg, "t").unwrap();
+            // (Affinity gives every object its stroke's join, drawn or not)
+            d.objects[0].params.insert("svg:stroke-linejoin".into(), join.into());
+            let (plan, issues, _) = inkstitch_core::prepare::generate(&d);
+            assert!(issues.is_empty(), "{issues:?}");
+            plan.color_blocks.iter().flat_map(|b| b.stitches.iter()).filter(|s| !s.jump).map(|s| s.point()).collect::<Vec<_>>()
+        };
+        let edge = outer(
+            "fill:#2f3032;stroke:none",
+            r##"inkstitch:fill_satin_edge="True" inkstitch:fill_satin_edge_on_stroke="True" inkstitch:fill_satin_edge_width_mm="2.15""##,
+        );
+        let stroke = outer(&format!("fill:none;stroke:#2f3032;stroke-width:{}", 2.15 * px), r##"inkstitch:satin_column="True""##);
+        // how far each reaches in 72 directions
+        for k in 0..72 {
+            let (sin, cos) = (k as f64 * std::f64::consts::TAU / 72.0).sin_cos();
+            let far = |v: &[inkstitch_core::geom::Point]| v.iter().map(|p| p.x * cos + p.y * sin).fold(f64::MIN, f64::max) / px;
+            let (a, b) = (far(&edge), far(&stroke));
+            assert!((a - b).abs() < 0.12, "{join}, {}°: edge {a:.2}, stroke {b:.2} mm", k * 5);
+        }
+    }
+}
+
+/// A line that joins a fill with a satin edge (or a stroke) of its own still feathers towards
+/// that fill, and not towards another one it brushes past. All round, it replaces the edge.
+#[test]
+fn line_joins_a_fill_that_brings_its_own_edge() {
+    use inkstitch_core::plan::Tags;
+    let px = inkstitch_core::PIXELS_PER_MM;
+    let circle = "M 100,150 A 50,50 0 0 1 200,150 A 50,50 0 0 1 100,150 Z";
+    let half = "M 100,150 A 50,50 0 0 0 200,150";
+    for (line, own, replaced) in [
+        (circle, r##"stroke:none" inkstitch:fill_satin_edge="True" inkstitch:fill_satin_edge_width_mm="2""##, true),
+        (circle, r##"stroke:#005595;stroke-width:4" inkstitch:fill_satin_edge="True""##, true),
+        (half, r##"stroke:none" inkstitch:fill_satin_edge="True" inkstitch:fill_satin_edge_width_mm="2""##, false),
+        (circle, r##"stroke:#005595;stroke-width:1""##, false),
+    ] {
+        let svg = format!(
+            r##"<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkstitch="http://inkstitch.org/namespace" width="100mm" height="100mm" viewBox="0 0 377.95 377.95">
+<rect x="100" y="40" width="100" height="62" style="fill:#8a8b8e;stroke:none"/>
+<path d="{circle}" style="fill:#7aaed5;{own}/>
+<path d="{line}" style="fill:none;stroke:#7aaed5;stroke-width:7.56" inkstitch:satin_column="True" inkstitch:satin_join_fill="True"/>
+</svg>"##
+        );
+        let d = svg_input::load_svg(&svg, "t").unwrap();
+        let (plan, issues, prepared) = inkstitch_core::prepare::generate(&d);
+        assert!(issues.is_empty(), "{issues:?}");
+        let top: Vec<f64> = plan
+            .color_blocks
+            .iter()
+            .flat_map(|b| b.stitches.iter())
+            .filter(|s| s.source == 2 && !s.jump && s.tags.has(Tags::SATIN_COLUMN))
+            .map(|s| ((s.x - 150.0).hypot(s.y - 150.0) - 50.0) / px)
+            .collect();
+        let share = |lo: f64, hi: f64| top.iter().filter(|&&r| r > lo && r < hi).count() as f64 / top.len() as f64;
+        assert!(share(0.15, 0.85) < 0.06 && share(-0.85, -0.15) > 0.2, "{own}: {:.2} short outside, {:.2} inside", share(0.15, 0.85), share(-0.85, -0.15));
+        let edge = plan.color_blocks.iter().flat_map(|b| b.stitches.iter()).any(|s| s.source == 1 && s.tags.has(Tags::SATIN_COLUMN));
+        let notes = &prepared.notes[&1];
+        assert_eq!(notes.iter().any(|n| n.contains("takes the place")), replaced, "{notes:?}");
+        if own.contains("satin_edge") {
+            assert_eq!(edge, !replaced, "{own}: the fill's own edge");
+        }
     }
 }
 

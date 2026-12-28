@@ -36,8 +36,12 @@ const LEAST_RUN_MM: f64 = 1.0;
 /// Another fill is joined too when the line follows its edge for this share of
 /// the best fill's length, on the same side (a fill stacked on a copy of itself).
 const ALSO_JOIN_SHARE: f64 = 0.8;
-/// The least length of edge followed for a join at all.
+/// The least length of edge followed for a join at all,
 const LEAST_JOIN_MM: f64 = 2.0;
+/// and the least share of the line: its whole length is feathered, so brushing past a fill is not enough.
+const LEAST_JOIN_SHARE: f64 = 0.2;
+/// A line along this share of the outline of a fill with a satin edge takes that edge's place.
+const REPLACES_EDGE_SHARE: f64 = 0.9;
 
 /// Whether a satin line wants to join a fill.
 pub fn wants_join(obj: &SourceObject) -> bool {
@@ -197,7 +201,7 @@ fn find_join(design: &Design, i: usize, line: &[Point], width: f64, shapes: &[Op
         }
         let runs = runs_along(&samples, fill, tol);
         let len: f64 = runs.iter().map(|r| length(r)).sum();
-        if len < LEAST_JOIN_MM * PIXELS_PER_MM {
+        if len < (LEAST_JOIN_MM * PIXELS_PER_MM).max(LEAST_JOIN_SHARE * length(line)) {
             continue;
         }
         let (mut left, mut right) = (0.0, 0.0);
@@ -274,13 +278,10 @@ pub(crate) fn join_fills(design: &Design) -> Option<(Design, BTreeMap<usize, Vec
         .objects
         .iter()
         .map(|o| {
-            // (a fill with a stroke of its own would move the stroke with its new outline)
             let fill = o.fill.is_some()
-                && o.stroke.is_none()
                 && !ignored(o)
                 && !is_applique(o)
                 && !shape::is_shape_satin(o)
-                && !has_satin_edge(o)
                 && !o.get_boolean_param(crate::prepare::LETTERING_PARAM, false);
             if fill { fill_polygon(&o.path) } else { None }
         })
@@ -330,6 +331,24 @@ pub(crate) fn join_fills(design: &Design) -> Option<(Design, BTreeMap<usize, Vec
         // inner ends at width/2 - feather*width; the fill reaches `overlap` under those
         let d = width / 2.0 - feather * width - overlap;
         for (j, runs) in &join.fills {
+            joined_by.entry(*j).or_default().push(obj.id.clone());
+            // a fill that brings its own edge
+            let of = &design.objects[*j];
+            if has_satin_edge(of) {
+                let round = shapes[*j].as_ref().and_then(|g| g.boundary().ok()).and_then(|b| b.length().ok()).unwrap_or(f64::MAX);
+                if runs.iter().map(|r| length(r)).sum::<f64>() >= REPLACES_EDGE_SHARE * round {
+                    objects[*j].params.remove(super::SATIN_EDGE);
+                    objects[*j].stroke = None;
+                    notes.entry(*j).or_default().push(format!("{} runs all round this fill and joins it, so it takes the place of the fill's own satin edge.", name(obj, i)));
+                } else {
+                    notes.entry(*j).or_default().push(format!("{} joins this fill, which has a satin edge of its own: the two satins lie on top of each other along the line. Turn one of them off.", name(obj, i)));
+                    continue;
+                }
+            } else if of.stroke.is_some() {
+                // (cutting it back would move its stroke too)
+                notes.entry(*j).or_default().push(format!("{} joins this fill, which has a stroke of its own, so the fill is not cut back under it.", name(obj, i)));
+                continue;
+            }
             let current = match new_shapes.get(j) {
                 Some(g) => Geom::clone(g).ok(),
                 None => shapes[*j].as_ref().and_then(|g| Geom::clone(g).ok()),
@@ -341,7 +360,6 @@ pub(crate) fn join_fills(design: &Design) -> Option<(Design, BTreeMap<usize, Vec
                 }
             }
             new_shapes.insert(*j, g);
-            joined_by.entry(*j).or_default().push(obj.id.clone());
             joined_names.entry(*j).or_default().push(name(obj, i));
         }
 
@@ -375,13 +393,17 @@ pub(crate) fn join_fills(design: &Design) -> Option<(Design, BTreeMap<usize, Vec
             }
         }
         let fill_names: Vec<String> = join.fills.iter().map(|(j, _)| name(&design.objects[*j], *j)).collect();
+        let cut = join.fills.iter().any(|(j, _)| new_shapes.contains_key(j));
         notes.entry(i).or_default().push(format!(
-            "Joins the fill {} along {:.0} mm of its edge: the side facing it has inner ends varied over {:.0}% of the width, and there the fill stops under the shortest of them ({:.1} mm under), so the two do not pile up.",
+            "Joins the fill {} along {:.0} mm of its edge: the side facing it has inner ends varied over {:.0}% of the width{}.",
             fill_names.join(" and "),
             join.length / px,
             feather * 100.0,
-            overlap / px,
+            if cut { format!(", and there the fill stops under the shortest of them ({:.1} mm under), so the two do not pile up", overlap / px) } else { String::new() },
         ));
+    }
+    for (j, by) in joined_by {
+        objects[j].params.insert(JOINED_BY.into(), by.join(","));
     }
     if new_shapes.is_empty() && notes.is_empty() {
         return None;
@@ -400,7 +422,6 @@ pub(crate) fn join_fills(design: &Design) -> Option<(Design, BTreeMap<usize, Vec
         }
         f.path = path;
         f.knockout_original = Some(original);
-        f.params.insert(JOINED_BY.into(), joined_by.remove(&j).unwrap_or_default().join(","));
         let by = joined_names.remove(&j).unwrap_or_default();
         notes.entry(j).or_default().push(format!(
             "Joined by {}: along {} the fill stops under the satin's varied inner ends instead of running under it.",

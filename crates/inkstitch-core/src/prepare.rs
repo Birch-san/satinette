@@ -1148,8 +1148,8 @@ fn prepare_attached(design: &Design) -> Prepared {
 /// that stops short of the satin's full width, so the two do not stack.
 pub const SATIN_EDGE: &str = "fill_satin_edge";
 
-/// The satin edge lies where the stroke is drawn (centred on the outline, or outside or inside
-/// it as the stroke is aligned) instead of just inside the outline.
+/// The satin edge lies where a stroke of its width would be drawn (centred on the outline, or
+/// outside or inside it if the object has a stroke aligned so) instead of just inside the outline.
 pub const SATIN_EDGE_ON_STROKE: &str = "fill_satin_edge_on_stroke";
 
 /// Underlay for the satin edge (ours): Ink/Stitch's centre-walk, contour and
@@ -1205,11 +1205,11 @@ impl SatinEdge {
             None => fill_color,
         };
         let width = width.max(satin_threshold_px).max(0.5 * PIXELS_PER_MM);
-        let outside = if obj.stroke.is_some() && obj.get_boolean_param(SATIN_EDGE_ON_STROKE, false) {
+        let outside = if obj.get_boolean_param(SATIN_EDGE_ON_STROKE, false) {
             match obj.stroke_alignment {
-                crate::design::StrokeAlignment::Center => width / 2.0,
-                crate::design::StrokeAlignment::Outside => width,
-                crate::design::StrokeAlignment::Inside => 0.0,
+                crate::design::StrokeAlignment::Outside if obj.stroke.is_some() => width,
+                crate::design::StrokeAlignment::Inside if obj.stroke.is_some() => 0.0,
+                _ => width / 2.0,
             }
         } else {
             0.0
@@ -1418,6 +1418,14 @@ fn split_edges(design: &Design) -> Option<(Design, Vec<usize>, BTreeMap<usize, V
                             ] {
                                 if let Some(v) = obj.params.get(from) {
                                     params.insert(to.to_string(), v.clone());
+                                }
+                            }
+                        }
+                        // on the stroke: corners turned the way the stroke turns them
+                        if obj.get_boolean_param(SATIN_EDGE_ON_STROKE, false) {
+                            for k in ["svg:stroke-linejoin", "svg:stroke-miterlimit"] {
+                                if let Some(v) = obj.params.get(k) {
+                                    params.insert(k.to_string(), v.clone());
                                 }
                             }
                         }
