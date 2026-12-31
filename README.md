@@ -1,5 +1,9 @@
 # Satinette
 
+![a sleeping raccoon, embroidered in polyneon thread on a high-pile towel](docs/images/raccoon/raccoon.webp)
+
+![sleeping raccoon design, with vectors drawn in an Affinity window on the left, and stitches planned in a Satinette window on the right](docs/images/raccoon/app-side-by-side.png)
+
 Plan machine embroidery in [Affinity](https://www.affinity.studio/), with a live preview of the stitches.
 
 Satinette is a window that sits beside Affinity. It reads the document you have open, works out how each shape and line would be
