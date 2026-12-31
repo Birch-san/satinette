@@ -1,8 +1,8 @@
 # Satinette
 
-![a sleeping raccoon, embroidered in polyneon thread on a high-pile towel](docs/images/raccoon/raccoon.webp)
+<img src="docs/images/raccoon/raccoon.webp" alt="a sleeping raccoon, embroidered in polyneon thread on a high-pile towel" height="200">
 
-![sleeping raccoon design, with vectors drawn in an Affinity window on the left, and stitches planned in a Satinette window on the right](docs/images/raccoon/app-side-by-side.png)
+<!-- ![sleeping raccoon design, with vectors drawn in an Affinity window on the left, and stitches planned in a Satinette window on the right](docs/images/raccoon/app-side-by-side.png) -->
 
 Plan machine embroidery in [Affinity](https://www.affinity.studio/), with a live preview of the stitches.
 
@@ -11,7 +11,9 @@ sewn, and redraws the stitches as you edit. Stitch settings are saved on the obj
 ready, it writes a file for your embroidery machine. (Embroiderers call this kind of program *digitizing* software. It doesn't
 connect to the machine or control it.)
 
-![Satinette showing a whale: satin border, a wash of two blues, and its settings on the right](docs/images/app.jpg)
+<img src="docs/images/raccoon/affinity-screenshot.png" alt="sleeping raccoon design, with vectors drawn in an Affinity window" width="43%"><img src="docs/images/raccoon/satinette-screenshot.png" alt="stitches of the sleeping raccoon planned in a Satinette window" width="57%">
+
+<!-- ![Satinette showing a whale: satin border, a wash of two blues, and its settings on the right](docs/images/app.jpg) -->
 
 The stitch engine is a Rust port of the one in [Ink/Stitch](https://inkstitch.org), the free embroidery extension for Inkscape. Most
 of what Satinette knows about sewing comes from there. It isn't made or endorsed by Ink/Stitch, Inkscape, Canva or Affinity. See the
@@ -77,7 +79,7 @@ its own:
 **Knock-out.** Fills leave out what will be covered, so layers don't pile up. The drawing isn't changed. Left, a body sewn whole;
 middle, the same body with knock-out; right, with its spots sewn on:
 
-![Three stitched ladybird bodies: one solid, one with holes where the spots and wing line go, one finished](docs/images/knock-out.jpg)
+<img src="docs/images/knock-out.jpg" alt="Three stitched ladybird bodies: one solid, one with holes where the spots and wing line go, one finished" height="200px">
 
 **Satin that blends into a fill.** A satin border usually sits on top of its fill as a ridge. Here its inner stitches can vary in
 length, with the fill stopping beneath them, so the two mesh. Which setting to use depends on how the shape is drawn:
@@ -85,12 +87,12 @@ length, with the fill stopping beneath them, so the two mesh. Which setting to u
 *Satin edge* is for **one layer**: a shape that has both a fill and a stroke. The border goes all the way round, just inside the
 outline. Left, without; right, with:
 
-![Two stitched leaves with a dark border: one with a clean line between border and fill, one where the border's stitches reach into the fill](docs/images/satin-edge.jpg)
+<img src="docs/images/satin-edge.jpg" alt="Two stitched leaves with a dark border: one with a clean line between border and fill, one where the border's stitches reach into the fill" height="200px">
 
 *Join the fill below* is for **two layers**: a filled shape, and a separate line above it that follows its edge. The line can run along
 just part of the edge, as it does here. Left, without; right, with:
 
-![Two stitched leaves with a dark line along the lower edge only: one plain, one whose stitches reach into the fill](docs/images/join-the-fill-below.jpg)
+<img src="docs/images/join-the-fill-below.jpg" alt="Two stitched leaves with a dark line along the lower edge only: one plain, one whose stitches reach into the fill" height="200px">
 
 **Satin from a filled shape.** The two sides are found for you. Click to add rungs, which set the direction of the stitches, and drag
 them to adjust. They are stored with the object, not drawn in the document.
