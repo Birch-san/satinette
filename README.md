@@ -134,6 +134,10 @@ With separate fill and stroke: the satin column is independent and doesn't know 
 
 With a satin edged fill: the satin is provided as a property of the fill stitch itself. It sources the _colour_ from the stroke, but "how the satin is stitched" is a property of the fill, and allows the fill to cooperate with the stroke to feather the inside edge of the satin.
 
+You may notice that the "satin edge" is inset a bit compared to where a dedicated satin column would be. If you want it to be placed where the fill's _stroke_ would be, then enable "Edge centered on the outline".
+
+The satin edge has its own set of properties for configuring pull compensation and underlays, just like a dedicated satin column would.
+
 2-layer (i.e. stroke and fill in separate layers)  
 <img src="docs/images/join-the-fill-below.jpg" alt="Two stitched leaves with a dark line along the lower edge only: one plain, one whose stitches reach into the fill" height="200px">
 
@@ -155,7 +159,6 @@ With a satin edged fill: the satin is provided as a property of the fill stitch 
 </table>
 
 Use this when you want a satin to cooperate with a fill but it's not possible for you to simply stroke the fill, e.g. because you don't wish to stroke its whole perimeter.
-
 
 ### Satin fills
 The two "rails" between which the satin stitches alternate, are located for you.  
